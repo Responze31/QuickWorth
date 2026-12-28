@@ -1,8 +1,8 @@
 # QuickWorth
 
-Type a product and a budget. QuickWorth shows five options ranked by price, rating and cost per unit.
+Search any product. QuickWorth finds the same one at a lower price, or a cheaper alternative with similar specs.
 
-The app runs on invented sample products. It does not fetch live prices yet.
+The home page is built. Live search is not connected yet.
 
 ## Run it
 
@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The sample data needs no API keys. `npm run check-env` lists the keys that live search will need.
+Open http://localhost:3000. The home page needs no API keys. `npm run check-env` lists the keys that live search will need.
 
 ## How the value score works
 

@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "QuickWorth, best-value products for your budget",
+  title: "QuickWorth, find it for less",
   description:
-    "Type a product and a budget. See five options ranked by price, rating and cost per unit.",
+    "Search any product. Find the same one at a lower price, or a cheaper alternative with similar specs.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${schibsted.variable} antialiased`}>
+    <html lang="en-GB" className={`${figtree.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

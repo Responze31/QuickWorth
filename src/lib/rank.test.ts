@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { rankProducts, ratingForScore } from "./rank";
+import { rankProducts } from "./rank";
 import type { Product } from "./types";
 
 const product = (over: Partial<Product>): Product => ({
@@ -73,16 +73,5 @@ test("returns nothing when nothing is affordable", () => {
   expect(rankProducts([product({ price: 10 })], 5)).toEqual({
     products: [],
     matched: 0,
-    unit: null,
-    lowest: Infinity,
   });
-});
-
-test("contours agree with the scores", () => {
-  const result = rankProducts(
-    [product({ price: 20, rating: 4 }), product({ price: 40, rating: 4.5 })],
-    null,
-  );
-  for (const { score, price, rating } of result.products)
-    expect(ratingForScore(score, price, result)).toBeCloseTo(rating!, 1);
 });

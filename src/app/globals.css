@@ -1,31 +1,505 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-schibsted);
+  --font-sans: var(--font-figtree);
 }
 
 @theme {
-  --color-ground: #ffffff;
-  --color-well: #f1f5f1;
-  --color-line: #cbd5cd;
-  --color-text: #14261b;
-  --color-muted: #526358;
-  --color-value: #2c9a4b;
-  --color-alert: #b3261e;
-}
-
-:root {
-  color-scheme: light;
+  --color-blue: #2f5bff;
+  --color-deep: #1f45d6;
+  --color-ink: #0d1b4c;
+  --color-mist: #e8eeff;
+  --color-muted: #5a6694;
 }
 
 body {
-  background: var(--color-ground);
-  color: var(--color-text);
+  color: var(--color-ink);
+  background: var(--color-blue);
 }
 
-@layer base {
-  :focus-visible {
-    outline: 2px solid var(--color-text);
-    outline-offset: 3px;
+:focus-visible {
+  outline: 3px solid var(--focus, var(--color-ink));
+  outline-offset: 3px;
+}
+
+/*
+ * One tall section with a sticky stage. --p is scroll progress from 0 to 1, set by home.tsx.
+ * --gather: the search bar docks and the tiles form a row.
+ * --rise: the price bars grow.
+ * --win: the cheapest tile takes over.
+ */
+.scene {
+  --p: 0;
+  --mx: 0;
+  --my: 0;
+  --gather: clamp(0, var(--p) / 0.3, 1);
+  --rise: clamp(0, (var(--p) - 0.36) / 0.24, 1);
+  --win: clamp(0, (var(--p) - 0.7) / 0.22, 1);
+  --slide: 550ms cubic-bezier(0.3, 1.25, 0.4, 1);
+  --grow: 1.3;
+  --size: clamp(2.75rem, 8.2vw, 6.75rem);
+  height: 480svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: white;
+  border-radius: calc((1 - var(--gather)) * 4rem) calc((1 - var(--gather)) * 4rem) 0 0;
+  /* A strip shows at the bottom of the first screen, so people know to scroll. */
+  transform: translateY(calc((1 - var(--gather)) * (100% - 1.75rem)));
+}
+
+.brand {
+  position: absolute;
+  z-index: 5;
+  top: 1.6rem;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: white;
+  transition: color 250ms;
+}
+
+.scene:is([data-scene="prices"], [data-scene="end"]) .brand {
+  color: var(--color-ink);
+}
+
+/* Tiles */
+
+.tile {
+  --sx: var(--x);
+  --sy: var(--y);
+  --stay: calc(1 - var(--gather));
+  --row-x: calc((var(--i) - 3) * min(13.4vw, 9rem));
+  --bar: calc(var(--price) * var(--rise) * 34svh);
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  margin: calc(var(--size) / -2);
+  transform: translate(
+      calc(
+        var(--sx) * var(--stay) * 1vw + var(--mx) * var(--depth) * var(--stay) *
+          -3.5rem + var(--row-x) * var(--gather)
+      ),
+      calc(
+        var(--sy) * var(--stay) * 1svh + var(--my) * var(--depth) * var(--stay) *
+          -3.5rem + var(--gather) * 34svh - var(--bar)
+      )
+    )
+    translateY(calc(var(--win) * 95svh));
+}
+
+.tile[data-winner] {
+  z-index: 3;
+  transform: translate(
+      calc(
+        var(--sx) * var(--stay) * 1vw + var(--mx) * var(--depth) * var(--stay) *
+          -3.5rem + var(--row-x) * var(--gather) * (1 - var(--win))
+      ),
+      calc(
+        var(--sy) * var(--stay) * 1svh + var(--my) * var(--depth) * var(--stay) *
+          -3.5rem + (var(--gather) * 34svh - var(--bar)) * (1 - var(--win)) +
+          var(--win) * 9svh
+      )
+    )
+    scale(calc(1 + var(--win) * var(--grow)));
+}
+
+.tile-face {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 27%;
+  background: var(--color-deep);
+  animation:
+    pop 700ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 70ms) backwards,
+    float 5s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+}
+
+.tile[data-winner] .tile-face {
+  background: color-mix(
+    in oklab,
+    var(--color-blue) calc(var(--rise) * 100%),
+    var(--color-deep)
+  );
+}
+
+/* The same shape in every tile for one product, a different one in each for alternatives. */
+.tile-shape {
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  transition:
+    border-radius 600ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 35ms),
+    rotate var(--slide) calc(var(--i) * 35ms);
+}
+
+.scene[data-mode="alternative"] .tile-shape {
+  border-radius: var(--shape);
+  rotate: calc(var(--turn) + 180deg);
+}
+
+.tile-bar {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  width: 100%;
+  height: max(0px, calc(var(--bar) * (1 - var(--win)) - 0.5rem));
+  border-radius: min(1rem, 20%) min(1rem, 20%) 0 0;
+  background: color-mix(in oklab, var(--color-blue) 24%, white);
+}
+
+.tile[data-winner] .tile-bar {
+  background: var(--color-blue);
+}
+
+/* Headline and switch */
+
+.intro {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 calc(50% + 1.25rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 4svh, 2.25rem);
+  opacity: calc(1 - var(--gather) * 2.4);
+  transform: translateY(calc(var(--gather) * -40svh));
+}
+
+.scene:not([data-scene="search"]) .intro {
+  pointer-events: none;
+}
+
+.scene:is([data-scene="prices"], [data-scene="end"]) .intro {
+  visibility: hidden;
+}
+
+.headline {
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.1em;
+  color: white;
+  text-align: center;
+  font-size: clamp(2.6rem, 7.4vw, 6.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  animation: rise-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.headline span {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--slide),
+    opacity 300ms;
+}
+
+.headline span[aria-hidden="true"] {
+  opacity: 0;
+}
+
+.headline span[data-name="same"][aria-hidden="true"] {
+  transform: translateX(-70vw);
+}
+
+.headline span[data-name="alternative"][aria-hidden="true"] {
+  transform: translateX(70vw);
+}
+
+.switch {
+  --focus: white;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.35rem;
+  border-radius: 99px;
+  background: var(--color-deep);
+  font-weight: 600;
+  color: white;
+}
+
+.switch-thumb {
+  position: absolute;
+  inset: 0.35rem 50% 0.35rem 0.35rem;
+  border-radius: 99px;
+  background: white;
+  transition: translate var(--slide);
+}
+
+.scene[data-mode="alternative"] .switch-thumb {
+  translate: 100%;
+}
+
+.switch button {
+  position: relative;
+  cursor: pointer;
+  border-radius: 99px;
+  padding: 0.75rem 1.4rem;
+  white-space: nowrap;
+  transition: color 250ms;
+}
+
+.switch button[aria-pressed="true"] {
+  color: var(--color-deep);
+}
+
+/* Search bar */
+
+.search {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: min(51rem, 100vw - 2.5rem);
+  transform: translate(-50%, calc(var(--gather) * (1rem - 50svh)))
+    scale(calc(1 - var(--gather) * 0.22));
+  transform-origin: top;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem;
+  border-radius: 1.5rem;
+  background: white;
+  font-size: 1.25rem;
+  box-shadow: 0 1.5rem 3.5rem rgb(13 27 76 / 0.35);
+  transition:
+    background 300ms,
+    box-shadow 300ms,
+    scale 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.search-bar:focus-within {
+  scale: 1.02;
+}
+
+.scene:is([data-scene="prices"], [data-scene="end"]) .search-bar {
+  background: var(--color-mist);
+  box-shadow: none;
+}
+
+.search-bar input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  outline: none;
+  appearance: textfield;
+}
+
+.search-bar input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.search-bar input::-webkit-inner-spin-button,
+.search-bar input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-price {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 11rem;
+  padding-left: 1rem;
+  border-left: 2px solid #d5defa;
+}
+
+.search-price input {
+  padding-left: 0.4rem;
+}
+
+.search-bar button {
+  cursor: pointer;
+  border-radius: 1rem;
+  padding: 1rem 1.75rem;
+  background: var(--color-ink);
+  color: white;
+  font-weight: 700;
+  transition: background 200ms, scale 200ms;
+}
+
+.search-bar button:hover {
+  background: var(--color-deep);
+}
+
+.search-bar button:active,
+.restart:active {
+  scale: 0.95;
+}
+
+.search-message {
+  width: fit-content;
+  margin: 0.9rem auto 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: white;
+  font-weight: 600;
+  opacity: 0;
+  translate: 0 -0.75rem;
+  transition:
+    opacity 200ms,
+    translate var(--slide);
+}
+
+.search-message[data-show="true"] {
+  opacity: 1;
+  translate: 0;
+}
+
+/* Steps shown while scrolling */
+
+.steps li {
+  position: absolute;
+  z-index: 3;
+  inset: 19svh 1.25rem auto;
+  text-align: center;
+  font-size: clamp(2.25rem, 5.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  opacity: calc(var(--in) * var(--out));
+  transform: translateY(calc((1 - var(--in)) * 5rem - (1 - var(--out)) * 5rem));
+}
+
+.steps li:nth-child(1) {
+  --in: clamp(0, (var(--p) - 0.24) / 0.05, 1);
+  --out: clamp(0, (0.41 - var(--p)) / 0.05, 1);
+}
+
+.steps li:nth-child(2) {
+  --in: clamp(0, (var(--p) - 0.41) / 0.05, 1);
+  --out: clamp(0, (0.73 - var(--p)) / 0.05, 1);
+}
+
+.steps li:nth-child(3) {
+  --in: clamp(0, (var(--p) - 0.74) / 0.06, 1);
+  --out: 1;
+}
+
+.restart {
+  position: absolute;
+  z-index: 3;
+  bottom: 9svh;
+  left: 50%;
+  cursor: pointer;
+  border-radius: 1.25rem;
+  padding: 1.1rem 2rem;
+  white-space: nowrap;
+  background: var(--color-ink);
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 2rem);
+  transition:
+    transform var(--slide),
+    opacity 250ms,
+    background 200ms,
+    scale 200ms,
+    visibility 250ms;
+}
+
+.restart:hover {
+  background: var(--color-deep);
+}
+
+.scene[data-scene="end"] .restart {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 63.9rem) {
+  /* There is no room to dock beside the logo, so the bar leaves with the headline. */
+  .search {
+    transform: translate(-50%, calc(var(--gather) * -100svh));
+  }
+}
+
+@media (max-width: 47.9rem) {
+  .scene {
+    --grow: 2.8;
+  }
+
+  .tile {
+    --sx: var(--phone-x);
+    --sy: var(--phone-y);
+  }
+
+  .intro {
+    inset-block-end: calc(54% + 1.25rem);
+  }
+
+  .search {
+    top: 46%;
+  }
+
+  .switch {
+    font-size: min(0.8125rem, 3.4vw);
+  }
+
+  .switch button {
+    padding-inline: 0.3rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-price {
+    width: auto;
+    border-left: 0;
+    border-top: 2px solid #d5defa;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 calc(var(--stay) * -0.5rem);
+  }
+  to {
+    translate: 0 calc(var(--stay) * 0.5rem);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
   }
 }

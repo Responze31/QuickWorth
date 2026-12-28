@@ -1,5 +1,5 @@
-import { Search } from "@/components/search";
+import { Home } from "@/components/home";
 
-export default function Home() {
-  return <Search />;
+export default function Page() {
+  return <Home />;
 }
