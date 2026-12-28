@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-archivo);
+}
+
+@theme {
+  --color-shelf: #ffd31a;
+  --color-ink: #1a1f45;
+  --color-muted: #565c7d;
+  --color-line: #d5d9e6;
+  --color-tint: #f0f2f8;
+  --color-alert: #b3122d;
+}
+
+body {
+  background: white;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
