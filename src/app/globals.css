@@ -23,22 +23,27 @@ body {
 }
 
 /*
- * One tall section with a sticky stage. --p is scroll progress from 0 to 1, set by home.tsx.
- * --gather: the search bar docks and the tiles form a row.
- * --rise: the price bars grow.
- * --win: the cheapest tile takes over.
+ * A sticky stage with four scenes: search, gather, prices, end. home.tsx sets data-scene from the
+ * scroll position and transitions play the change. Movement uses only transform, translate and
+ * opacity, so the browser can run it on the GPU.
  */
+@property --stay {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 .scene {
-  --p: 0;
   --mx: 0;
   --my: 0;
-  --gather: clamp(0, var(--p) / 0.3, 1);
-  --rise: clamp(0, (var(--p) - 0.36) / 0.24, 1);
-  --win: clamp(0, (var(--p) - 0.7) / 0.22, 1);
-  --slide: 550ms cubic-bezier(0.3, 1.25, 0.4, 1);
-  --grow: 1.3;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --move: 900ms var(--ease);
+  --slide: 450ms var(--ease);
   --size: clamp(2.75rem, 8.2vw, 6.75rem);
-  height: 480svh;
+  --column: min(13.4vw, 9rem);
+  --floor: 34svh;
+  --grow: 2.3;
+  height: 310svh;
 }
 
 .stage {
@@ -49,13 +54,17 @@ body {
   overflow: hidden;
 }
 
+/* The rounded top ends up above the screen, so its shape never has to be redrawn. */
 .sheet {
   position: absolute;
-  inset: 0;
+  inset: -4rem 0 0;
   background: white;
-  border-radius: calc((1 - var(--gather)) * 4rem) calc((1 - var(--gather)) * 4rem) 0 0;
-  /* A strip shows at the bottom of the first screen, so people know to scroll. */
-  transform: translateY(calc((1 - var(--gather)) * (100% - 1.75rem)));
+  border-radius: 4rem 4rem 0 0;
+  transition: transform var(--move);
+}
+
+.scene[data-scene="search"] .sheet {
+  transform: translateY(calc(100% - 1.75rem));
 }
 
 .brand {
@@ -66,12 +75,12 @@ body {
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: white;
-  transition: color 250ms;
+  color: var(--color-ink);
+  transition: color 300ms 250ms;
 }
 
-.scene:is([data-scene="prices"], [data-scene="end"]) .brand {
-  color: var(--color-ink);
+.scene[data-scene="search"] .brand {
+  color: white;
 }
 
 /* Tiles */
@@ -79,61 +88,76 @@ body {
 .tile {
   --sx: var(--x);
   --sy: var(--y);
-  --stay: calc(1 - var(--gather));
-  --row-x: calc((var(--i) - 3) * min(13.4vw, 9rem));
-  --bar: calc(var(--price) * var(--rise) * 34svh);
+  --row: calc((var(--i) - 3) * var(--column));
   position: absolute;
   z-index: 2;
   top: 50%;
   left: 50%;
   width: var(--size);
   margin: calc(var(--size) / -2);
-  transform: translate(
-      calc(
-        var(--sx) * var(--stay) * 1vw + var(--mx) * var(--depth) * var(--stay) *
-          -3.5rem + var(--row-x) * var(--gather)
-      ),
-      calc(
-        var(--sy) * var(--stay) * 1svh + var(--my) * var(--depth) * var(--stay) *
-          -3.5rem + var(--gather) * 34svh - var(--bar)
-      )
-    )
-    translateY(calc(var(--win) * 95svh));
+  will-change: transform;
+  transition: transform var(--move);
 }
 
-.tile[data-winner] {
+.scene[data-scene="search"] .tile {
+  transform: translate(calc(var(--sx) * 1vw), calc(var(--sy) * 1svh));
+}
+
+.scene[data-scene="gather"] .tile {
+  transform: translate(var(--row), 6svh);
+}
+
+.scene[data-scene="prices"] .tile {
+  transform: translate(var(--row), calc(var(--floor) * (1 - var(--price))));
+}
+
+.scene[data-scene="end"] .tile {
+  transform: translate(var(--row), 100svh);
+}
+
+.scene[data-scene="end"] .tile[data-winner] {
   z-index: 3;
-  transform: translate(
-      calc(
-        var(--sx) * var(--stay) * 1vw + var(--mx) * var(--depth) * var(--stay) *
-          -3.5rem + var(--row-x) * var(--gather) * (1 - var(--win))
-      ),
-      calc(
-        var(--sy) * var(--stay) * 1svh + var(--my) * var(--depth) * var(--stay) *
-          -3.5rem + (var(--gather) * 34svh - var(--bar)) * (1 - var(--win)) +
-          var(--win) * 9svh
-      )
-    )
-    scale(calc(1 + var(--win) * var(--grow)));
+  transform: translate(0, 8svh) scale(var(--grow));
+}
+
+/* The others clear the way before the cheapest tile moves in, and return after it leaves. */
+.scene[data-scene="end"] .tile[data-winner],
+.scene[data-from="end"]:not([data-scene="end"]) .tile:not([data-winner]) {
+  transition-delay: 220ms;
+}
+
+.tile-drift {
+  translate: calc(var(--mx) * var(--drift) * -3rem) calc(var(--my) * var(--drift) * -3rem);
+  transition: translate 500ms ease-out;
+}
+
+.scene:not([data-scene="search"]) .tile-drift {
+  translate: 0 0;
 }
 
 .tile-face {
+  --stay: 0;
   display: grid;
   place-items: center;
   aspect-ratio: 1;
   border-radius: 27%;
   background: var(--color-deep);
+  transition:
+    background-color 500ms,
+    --stay 500ms ease-out;
   animation:
-    pop 700ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 70ms) backwards,
-    float 5s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+    pop 600ms var(--ease) calc(var(--i) * 50ms) backwards,
+    float 3s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+  animation-play-state: running, paused;
 }
 
-.tile[data-winner] .tile-face {
-  background: color-mix(
-    in oklab,
-    var(--color-blue) calc(var(--rise) * 100%),
-    var(--color-deep)
-  );
+.scene[data-scene="search"] .tile-face {
+  --stay: 1;
+  animation-play-state: running;
+}
+
+.scene:is([data-scene="prices"], [data-scene="end"]) .tile[data-winner] .tile-face {
+  background: var(--color-blue);
 }
 
 /* The same shape in every tile for one product, a different one in each for alternatives. */
@@ -143,26 +167,49 @@ body {
   border-radius: 50%;
   background: white;
   transition:
-    border-radius 600ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 35ms),
-    rotate var(--slide) calc(var(--i) * 35ms);
+    border-radius 450ms var(--ease),
+    rotate 450ms var(--ease);
 }
 
 .scene[data-mode="alternative"] .tile-shape {
   border-radius: var(--shape);
-  rotate: calc(var(--turn) + 180deg);
+  rotate: var(--turn);
 }
 
-.tile-bar {
+/* Each bar slides up from behind the floor by its own height, the distance its tile rises. */
+.bars {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  width: 100%;
-  height: max(0px, calc(var(--bar) * (1 - var(--win)) - 0.5rem));
-  border-radius: min(1rem, 20%) min(1rem, 20%) 0 0;
-  background: color-mix(in oklab, var(--color-blue) 24%, white);
+  z-index: 1;
+  inset: auto 0 calc(50% - var(--floor) - var(--size) / 2);
+  height: var(--floor);
+  overflow: hidden;
 }
 
-.tile[data-winner] .tile-bar {
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--size);
+  height: calc(var(--floor) * var(--price));
+  margin-left: calc(var(--size) / -2);
+  transform: translate(calc((var(--i) - 3) * var(--column)), 100%);
+  transition: transform var(--move);
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0 0;
+  border-radius: min(1rem, 20%) min(1rem, 20%) 0 0;
+  background: #c9daff;
+}
+
+.bar:first-child::before {
   background: var(--color-blue);
+}
+
+.scene[data-scene="prices"] .bar {
+  transform: translate(calc((var(--i) - 3) * var(--column)), 0);
 }
 
 /* Headline and switch */
@@ -174,16 +221,16 @@ body {
   display: grid;
   justify-items: center;
   gap: clamp(1.5rem, 4svh, 2.25rem);
-  opacity: calc(1 - var(--gather) * 2.4);
-  transform: translateY(calc(var(--gather) * -40svh));
+  transition:
+    transform var(--move),
+    opacity 300ms,
+    visibility 300ms;
 }
 
 .scene:not([data-scene="search"]) .intro {
-  pointer-events: none;
-}
-
-.scene:is([data-scene="prices"], [data-scene="end"]) .intro {
   visibility: hidden;
+  opacity: 0;
+  transform: translateY(-30svh);
 }
 
 .headline {
@@ -264,32 +311,48 @@ body {
   top: 50%;
   left: 50%;
   width: min(51rem, 100vw - 2.5rem);
-  transform: translate(-50%, calc(var(--gather) * (1rem - 50svh)))
-    scale(calc(1 - var(--gather) * 0.22));
+  transform: translate(-50%, 0);
   transform-origin: top;
+  transition: transform var(--move);
+}
+
+.scene:not([data-scene="search"]) .search {
+  transform: translate(-50%, calc(1rem - 50svh)) scale(0.78);
 }
 
 .search-bar {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 0.7rem;
   border-radius: 1.5rem;
   background: white;
   font-size: 1.25rem;
-  box-shadow: 0 1.5rem 3.5rem rgb(13 27 76 / 0.35);
   transition:
-    background 300ms,
-    box-shadow 300ms,
-    scale 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    background-color 400ms,
+    scale 300ms var(--ease);
+}
+
+.search-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 1.5rem 3.5rem rgb(13 27 76 / 0.35);
+  transition: opacity 300ms;
+}
+
+.scene:not([data-scene="search"]) .search-bar::before {
+  opacity: 0;
 }
 
 .search-bar:focus-within {
   scale: 1.02;
 }
 
-.scene:is([data-scene="prices"], [data-scene="end"]) .search-bar {
+.scene:not([data-scene="search"]) .search-bar {
   background: var(--color-mist);
-  box-shadow: none;
 }
 
 .search-bar input {
@@ -374,23 +437,21 @@ body {
   line-height: 1;
   letter-spacing: -0.04em;
   pointer-events: none;
-  opacity: calc(var(--in) * var(--out));
-  transform: translateY(calc((1 - var(--in)) * 5rem - (1 - var(--out)) * 5rem));
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition:
+    transform 250ms ease-in,
+    opacity 200ms;
 }
 
-.steps li:nth-child(1) {
-  --in: clamp(0, (var(--p) - 0.24) / 0.05, 1);
-  --out: clamp(0, (0.41 - var(--p)) / 0.05, 1);
-}
-
-.steps li:nth-child(2) {
-  --in: clamp(0, (var(--p) - 0.41) / 0.05, 1);
-  --out: clamp(0, (0.73 - var(--p)) / 0.05, 1);
-}
-
-.steps li:nth-child(3) {
-  --in: clamp(0, (var(--p) - 0.74) / 0.06, 1);
-  --out: 1;
+.scene[data-scene="gather"] .steps li:nth-child(1),
+.scene[data-scene="prices"] .steps li:nth-child(2),
+.scene[data-scene="end"] .steps li:nth-child(3) {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 700ms var(--ease) 200ms,
+    opacity 400ms 200ms;
 }
 
 .restart {
@@ -429,14 +490,14 @@ body {
 
 @media (max-width: 63.9rem) {
   /* There is no room to dock beside the logo, so the bar leaves with the headline. */
-  .search {
-    transform: translate(-50%, calc(var(--gather) * -100svh));
+  .scene:not([data-scene="search"]) .search {
+    transform: translate(-50%, -100svh);
   }
 }
 
 @media (max-width: 47.9rem) {
   .scene {
-    --grow: 2.8;
+    --grow: 3.8;
   }
 
   .tile {

@@ -19,67 +19,50 @@ const copy = {
 const modes: Mode[] = ["same", "alternative"];
 
 // Scattered positions are offsets from the centre in vw and svh. `phone` clears the taller form.
-// Tiles are in price order, so the first one is the cheapest.
+// Tiles are in price order, cheapest first. Both x columns also ascend, so no two paths cross.
 const tiles = [
-  { price: 0.2, x: -36, y: -27, phone: [-34, -33], depth: 1, shape: "50%", turn: 0 },
-  { price: 0.34, x: 37, y: 25, phone: [32, 41], depth: 0.6, shape: "12%", turn: 45 },
-  { price: 0.46, x: -41, y: 9, phone: [4, -39], depth: 1.4, shape: "50% 50% 12% 12%", turn: 0 },
-  { price: 0.6, x: 34, y: -32, phone: [36, -30], depth: 0.8, shape: "12% 50% 50% 50%", turn: 0 },
-  { price: 0.72, x: -27, y: 34, phone: [-32, 39], depth: 0.7, shape: "50% 12%", turn: 0 },
-  { price: 0.86, x: 42, y: -5, phone: [-10, 43], depth: 1.2, shape: "12% 12% 50% 50%", turn: 90 },
-  { price: 1, x: 6, y: 38, phone: [12, 36], depth: 1, shape: "18%", turn: 0 },
+  { price: 0.2, x: -43, y: 9, phone: [-38, -32], drift: 1.4, shape: "50%", turn: 0 },
+  { price: 0.34, x: -34, y: -27, phone: [-25, 39], drift: 1, shape: "12%", turn: 45 },
+  { price: 0.46, x: -25, y: 33, phone: [-12, -38], drift: 0.7, shape: "50% 50% 12% 12%", turn: 0 },
+  { price: 0.6, x: 3, y: 36, phone: [1, 41], drift: 1, shape: "12% 50% 50% 50%", turn: 0 },
+  { price: 0.72, x: 26, y: -34, phone: [14, -39], drift: 0.8, shape: "50% 12%", turn: 0 },
+  { price: 0.86, x: 35, y: 26, phone: [27, 38], drift: 0.6, shape: "12% 12% 50% 50%", turn: 90 },
+  { price: 1, x: 44, y: -6, phone: [40, -31], drift: 1.2, shape: "18%", turn: 0 },
 ];
 
-function sceneAt(progress: number) {
-  if (progress < 0.06) return "search";
-  if (progress < 0.24) return "leaving";
-  return progress < 0.88 ? "prices" : "end";
-}
+const scenes = ["search", "gather", "prices", "end"];
 
-/** Writes scroll progress and pointer position to CSS variables, outside React so scrolling never re-renders. */
-function useSceneMotion() {
+/** Picks the scene from the scroll position. CSS transitions play it, so it always finishes. */
+function useScenes() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const scene = ref.current!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let progress = 0;
-    let frame = 0;
+    const root = ref.current!;
+    let current = 0;
 
-    const target = () => {
-      const raw = scrollY / Math.max(1, scene.offsetHeight - innerHeight);
-      const clamped = Math.min(1, Math.max(0, raw));
-      // With reduced motion the scene cuts between its four still states.
-      return reduced.matches
-        ? [0, 0.36, 0.64, 1][Math.round(clamped * 3)]
-        : clamped;
+    const pick = () => {
+      const length = (root.offsetHeight - innerHeight) / (scenes.length - 1);
+      const position = scrollY / length;
+      // The extra 0.05 stops the scene flickering when the scroll rests on a boundary.
+      if (Math.abs(position - current) < 0.55) return;
+      root.dataset.from = scenes[current];
+      current = Math.max(0, Math.min(scenes.length - 1, Math.round(position)));
+      root.dataset.scene = scenes[current];
     };
-    const step = () => {
-      const goal = target();
-      progress += (goal - progress) * (reduced.matches ? 1 : 0.14);
-      if (Math.abs(goal - progress) < 0.0005) progress = goal;
-      scene.style.setProperty("--p", progress.toFixed(4));
-      scene.dataset.scene = sceneAt(progress);
-      frame = progress === goal ? 0 : requestAnimationFrame(step);
-    };
-    const wake = () => {
-      frame ||= requestAnimationFrame(step);
-    };
-    const move = (event: PointerEvent) => {
-      if (reduced.matches || event.pointerType !== "mouse") return;
-      scene.style.setProperty("--mx", (event.clientX / innerWidth - 0.5).toFixed(3));
-      scene.style.setProperty("--my", (event.clientY / innerHeight - 0.5).toFixed(3));
+    const drift = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || current > 0) return;
+      root.style.setProperty("--mx", (event.clientX / innerWidth - 0.5).toFixed(3));
+      root.style.setProperty("--my", (event.clientY / innerHeight - 0.5).toFixed(3));
     };
 
-    wake();
-    addEventListener("scroll", wake, { passive: true });
-    addEventListener("resize", wake);
-    addEventListener("pointermove", move);
+    pick();
+    addEventListener("scroll", pick, { passive: true });
+    addEventListener("resize", pick);
+    addEventListener("pointermove", drift, { passive: true });
     return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", wake);
-      removeEventListener("resize", wake);
-      removeEventListener("pointermove", move);
+      removeEventListener("scroll", pick);
+      removeEventListener("resize", pick);
+      removeEventListener("pointermove", drift);
     };
   }, []);
 
@@ -87,7 +70,7 @@ function useSceneMotion() {
 }
 
 export function Home() {
-  const scene = useSceneMotion();
+  const scene = useScenes();
   const input = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<Mode>("same");
   const [message, setMessage] = useState("");
@@ -118,17 +101,28 @@ export function Home() {
                   "--y": tile.y,
                   "--phone-x": tile.phone[0],
                   "--phone-y": tile.phone[1],
-                  "--depth": tile.depth,
+                  "--drift": tile.drift,
                   "--shape": tile.shape,
                   "--turn": `${tile.turn}deg`,
                 } as CSSProperties
               }
             >
-              <div className="tile-face">
-                <div className="tile-shape" />
+              <div className="tile-drift">
+                <div className="tile-face">
+                  <div className="tile-shape" />
+                </div>
               </div>
-              <div className="tile-bar" />
             </div>
+          ))}
+        </div>
+
+        <div className="bars" aria-hidden>
+          {tiles.map((tile, i) => (
+            <div
+              key={tile.price}
+              className="bar"
+              style={{ "--i": i, "--price": tile.price } as CSSProperties}
+            />
           ))}
         </div>
 
