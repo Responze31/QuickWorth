@@ -4,71 +4,62 @@ import {
   formatUnitCost,
   unitLabel,
 } from "@/lib/format";
-import type { RankedProduct, SearchResult } from "@/lib/types";
-
-/** The bar column. Longer is always better for the buyer. */
-function barColumn(products: RankedProduct[], budget: number | null) {
-  const unit = products[0].unitCost === null ? null : products[0].unit_type;
-  if (unit) {
-    const amounts = products.map((p) => p.unit_size! / p.price);
-    const most = Math.max(...amounts);
-    return {
-      heading: "£1 gets you",
-      bars: amounts.map((n) => ({ share: n / most, text: formatAmount(n, unit) })),
-    };
-  }
-  if (budget === null) return null;
-  return {
-    heading: "You keep",
-    bars: products.map((p) => ({
-      share: (budget - p.price) / budget,
-      text: formatPrice(budget - p.price),
-    })),
-  };
-}
+import type { SearchResult } from "@/lib/types";
+import { productKey } from "./value-map";
 
 // Rows become stacked blocks on small screens. The explicit roles keep them a table for screen readers.
-const cell = "max-md:block md:px-4 md:py-3 md:align-middle";
-
-function SmallLabel({ children }: { children: string }) {
-  return (
-    <span aria-hidden className="block text-xs text-muted md:hidden">
-      {children}
-    </span>
-  );
-}
+const cell = "max-md:block md:py-4 md:pr-8 md:align-baseline";
 
 export function ResultsTable({
-  products,
+  result: { products, unit },
   budget,
+  active,
+  onActiveChange,
 }: {
-  products: SearchResult["products"];
+  result: SearchResult;
   budget: number | null;
+  active: string | null;
+  onActiveChange: (key: string | null) => void;
 }) {
-  const unit = products[0].unitCost === null ? null : products[0].unit_type;
-  const column = barColumn(products, budget);
-  const headings = [
-    "Product",
-    "Price",
-    ...(unit ? [`Cost ${unitLabel[unit]}`] : []),
-    ...(column ? [column.heading] : []),
-    "Rating",
-    "Value score",
+  const columns = [
+    { heading: "Price", value: (p: (typeof products)[0]) => formatPrice(p.price) },
+    ...(unit
+      ? [
+          {
+            heading: `Cost ${unitLabel[unit]}`,
+            value: (p: (typeof products)[0]) => formatUnitCost(p.unitCost!),
+          },
+          {
+            heading: "£1 gets you",
+            value: (p: (typeof products)[0]) =>
+              formatAmount(p.unit_size! / p.price, unit),
+          },
+        ]
+      : budget !== null
+        ? [
+            {
+              heading: "You keep",
+              value: (p: (typeof products)[0]) => formatPrice(budget - p.price),
+            },
+          ]
+        : []),
+    {
+      heading: "Rating",
+      value: (p: (typeof products)[0]) => p.rating ?? "Not rated",
+    },
+    { heading: "Value score", value: (p: (typeof products)[0]) => p.score },
   ];
 
   return (
-    <table
-      role="table"
-      className="w-full border-separate border-spacing-0 overflow-hidden rounded-lg border border-line bg-panel max-md:block"
-    >
+    <table role="table" className="w-full border-collapse max-md:block">
       <thead role="rowgroup" className="max-md:sr-only">
-        <tr role="row" className="bg-raised text-left text-sm text-muted">
-          {headings.map((heading) => (
+        <tr role="row" className="text-left text-sm text-muted">
+          {["Rank", "Product", ...columns.map((c) => c.heading)].map((heading) => (
             <th
               key={heading}
               role="columnheader"
               scope="col"
-              className="px-4 py-2.5 font-medium whitespace-nowrap"
+              className="pr-8 pb-2 font-normal whitespace-nowrap"
             >
               {heading}
             </th>
@@ -76,71 +67,51 @@ export function ResultsTable({
         </tr>
       </thead>
       <tbody role="rowgroup" className="max-md:block">
-        {products.map((product, index) => (
-          <tr
-            key={`${product.retailer} ${product.name}`}
-            role="row"
-            className="hover:bg-raised/50 max-md:grid max-md:grid-cols-4 max-md:gap-3 max-md:border-line max-md:p-4 max-md:not-first:border-t md:[&>td]:border-t md:[&>td]:border-line"
-          >
-            <td role="cell" className={`${cell} max-md:col-span-4`}>
-              <a
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold underline-offset-4 hover:underline"
-              >
-                {product.name}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <p className="text-sm text-muted">
-                {product.retailer}. {product.key_specs.join(", ")}
-              </p>
-            </td>
-            <td role="cell" className={cell}>
-              <SmallLabel>Price</SmallLabel>
-              {formatPrice(product.price)}
-            </td>
-            {unit && (
-              <td role="cell" className={cell}>
-                <SmallLabel>{unitLabel[unit]}</SmallLabel>
-                {formatUnitCost(product.unitCost!)}
+        {products.map((product, index) => {
+          const key = productKey(product);
+          return (
+            <tr
+              key={key}
+              role="row"
+              onPointerEnter={() => onActiveChange(key)}
+              onPointerLeave={() => onActiveChange(null)}
+              className={`border-t border-line max-md:grid ${unit ? "max-md:grid-cols-[2rem_repeat(3,1fr)]" : "max-md:grid-cols-[2rem_repeat(4,1fr)]"} max-md:gap-y-3 max-md:py-5 ${active === key ? "bg-well" : ""}`}
+            >
+              <td role="cell" className={`${cell} font-bold`}>
+                {index + 1}
               </td>
-            )}
-            {column && (
-              <td
-                role="cell"
-                className={`${cell} max-md:order-last max-md:col-span-4 md:w-1/4`}
-              >
-                <SmallLabel>{column.heading}</SmallLabel>
-                <span className="flex items-center gap-3">
+              <td role="cell" className={`${cell} ${unit ? "max-md:col-span-3" : "max-md:col-span-4"} md:w-1/2`}>
+                <a
+                  href={product.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline decoration-line decoration-2 underline-offset-4 hover:decoration-text"
+                >
+                  {product.name}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <p className="mt-1 text-sm text-muted">
+                  {product.retailer}. {product.key_specs.join(", ")}
+                </p>
+              </td>
+              {columns.map(({ heading, value }, i) => (
+                <td
+                  key={heading}
+                  role="cell"
+                  className={`${cell} whitespace-nowrap ${i % (unit ? 3 : 4) === 0 ? "max-md:col-start-2" : ""} ${i === columns.length - 1 ? "font-bold" : ""}`}
+                >
                   <span
                     aria-hidden
-                    className="h-2 grow overflow-hidden rounded-full bg-night"
+                    className="block text-xs font-normal text-muted md:hidden"
                   >
-                    <span
-                      className={`block h-full rounded-full ${index === 0 ? "bg-accent" : "bg-bar"}`}
-                      style={{ width: `${column.bars[index].share * 100}%` }}
-                    />
+                    {heading}
                   </span>
-                  <span className="w-16 text-sm whitespace-nowrap">
-                    {column.bars[index].text}
-                  </span>
-                </span>
-              </td>
-            )}
-            <td role="cell" className={`${cell} whitespace-nowrap`}>
-              <SmallLabel>Rating</SmallLabel>
-              {product.rating ?? "Not rated"}
-            </td>
-            <td
-              role="cell"
-              className={`${cell} font-semibold ${index === 0 ? "text-accent" : ""}`}
-            >
-              <SmallLabel>Value score</SmallLabel>
-              {product.score}
-            </td>
-          </tr>
-        ))}
+                  {value(product)}
+                </td>
+              ))}
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );

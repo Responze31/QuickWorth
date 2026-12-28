@@ -7,7 +7,7 @@ type Props = {
 };
 
 const box =
-  "flex h-11 items-center rounded-md border border-line bg-night px-3 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent";
+  "flex h-11 items-center border border-line bg-well px-3 focus-within:border-text focus-within:ring-1 focus-within:ring-text";
 const input =
   "h-full w-full min-w-0 bg-transparent outline-none placeholder:text-muted [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-search-cancel-button]:appearance-none";
 
@@ -59,7 +59,7 @@ export function SearchForm({
       </label>
       <button
         type="submit"
-        className="h-11 cursor-pointer rounded-md bg-accent px-6 font-semibold text-night hover:bg-white"
+        className="h-11 cursor-pointer bg-text px-6 font-bold text-ground hover:bg-black"
       >
         Search
       </button>

@@ -24,4 +24,8 @@ export type SearchResult = {
   products: RankedProduct[];
   /** How many listings were within budget before the top 5 were taken. */
   matched: number;
+  /** Set when every listing in budget has a size in the same unit. */
+  unit: UnitType | null;
+  /** The lowest cost in budget, per unit when `unit` is set. */
+  lowest: number;
 };
