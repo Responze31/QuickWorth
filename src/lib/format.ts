@@ -16,3 +16,15 @@ export const unitLabel: Record<UnitType, string> = {
   h: "per hour",
   count: "each",
 };
+
+export const formatBudget = (amount: number) => formatPrice(amount).replace(".00", "");
+
+/** An amount of product, such as "625g", "1.25kg" or "20.4GB". */
+export function formatAmount(amount: number, unit: UnitType) {
+  const round = (value: number) =>
+    value.toLocaleString("en-GB", { maximumSignificantDigits: 3 });
+  if (unit === "g" && amount >= 1000) return `${round(amount / 1000)}kg`;
+  if (unit === "ml" && amount >= 1000) return `${round(amount / 1000)} litres`;
+  const suffix = { g: "g", ml: "ml", GB: "GB", W: "W", h: " hours", count: " items" };
+  return round(amount) + suffix[unit];
+}

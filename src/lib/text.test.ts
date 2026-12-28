@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatUnitCost } from "./format";
+import { formatAmount, formatUnitCost } from "./format";
 import { splitBudget } from "./query";
 
 test.each([
@@ -20,4 +20,13 @@ test.each([
   [1.5, "£1.50"],
 ])("formats %d", (amount, text) => {
   expect(formatUnitCost(amount)).toBe(text);
+});
+
+test.each([
+  [625, "g", "625g"],
+  [1250, "g", "1.25kg"],
+  [20.408, "GB", "20.4GB"],
+  [0.25, "count", "0.25 items"],
+] as const)("formats %d %s", (amount, unit, text) => {
+  expect(formatAmount(amount, unit)).toBe(text);
 });

@@ -1,142 +1,155 @@
-import { formatPrice, formatUnitCost, unitLabel } from "@/lib/format";
-import type { SearchResult } from "@/lib/types";
+import {
+  formatAmount,
+  formatBudget,
+  formatPrice,
+  formatUnitCost,
+  unitLabel,
+} from "@/lib/format";
+import type { RankedProduct, SearchResult } from "@/lib/types";
+import { ShelfPrice } from "./shelf-price";
 
-/** Sets the pence small and raised, like a shelf-edge label. */
-function ShelfPrice({ text }: { text: string }) {
-  const [, pounds, pence] = text.match(/^(£[\d,]+)(\.\d+)$/) ?? [];
-  if (!pounds) return text;
-  return (
-    <>
-      {pounds}
-      <span className="align-[0.62em] text-[0.5em]">{pence}</span>
-    </>
-  );
+/** The bar column. Longer is always better for the buyer. */
+function barColumn(products: RankedProduct[], budget: number | null) {
+  const unit = products[0].unitCost === null ? null : products[0].unit_type;
+  if (unit) {
+    const amounts = products.map((p) => p.unit_size! / p.price);
+    const most = Math.max(...amounts);
+    return {
+      heading: "£1 gets you",
+      bars: amounts.map((n) => ({ share: n / most, text: formatAmount(n, unit) })),
+    };
+  }
+  if (budget === null) return null;
+  return {
+    heading: `Left from ${formatBudget(budget)}`,
+    bars: products.map((p) => ({
+      share: (budget - p.price) / budget,
+      text: formatPrice(budget - p.price),
+    })),
+  };
 }
 
 // Rows become stacked blocks on small screens. The explicit roles keep them a table for screen readers.
-const cell = "max-md:block md:px-3 md:py-5 md:align-middle";
-const smallLabel = "text-sm text-muted md:hidden";
+const cell = "max-md:block md:px-4 md:py-5 md:align-middle";
+
+function SmallLabel({ children }: { children: string }) {
+  return (
+    <span aria-hidden className="block text-sm text-muted md:hidden">
+      {children}
+    </span>
+  );
+}
 
 export function ResultsTable({
-  title,
-  result: { products, matched },
+  products,
+  budget,
 }: {
-  title: string;
-  result: SearchResult;
+  products: SearchResult["products"];
+  budget: number | null;
 }) {
   const unit = products[0].unitCost === null ? null : products[0].unit_type;
+  const column = barColumn(products, budget);
   const costLabel = unit ? `Cost ${unitLabel[unit]}` : "Price";
   const headings = [
-    "Product",
     costLabel,
+    "Product",
+    ...(column ? [column.heading] : []),
     ...(unit ? ["Price"] : []),
     "Rating",
-    "Value score",
+    "Score",
   ];
 
   return (
-    <section>
-      <h2 className="text-2xl font-bold text-balance sm:text-3xl">
-        Best value for {title}
-      </h2>
-      <p className="mt-2 mb-6 max-w-2xl text-muted">
-        {products.length} of {matched} within budget. The score is{" "}
-        {unit
-          ? `70% cost ${unitLabel[unit]} and 30% rating.`
-          : "60% rating and 40% price."}{" "}
-        These are sample products with invented prices.
-      </p>
-
-      <table role="table" className="w-full border-collapse max-md:block">
-        <thead role="rowgroup" className="max-md:sr-only">
-          <tr role="row" className="text-left text-sm text-muted">
-            {headings.map((heading) => (
-              <th
-                key={heading}
-                role="columnheader"
-                scope="col"
-                className="pb-3 font-medium first:pl-0 md:px-3"
-              >
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody role="rowgroup" className="max-md:block">
-          {products.map((product, index) => (
-            <tr
-              key={`${product.retailer} ${product.name}`}
-              role="row"
-              className="border-t border-line max-md:grid max-md:grid-cols-[auto_1fr_1fr] max-md:items-end max-md:gap-x-5 max-md:gap-y-4 max-md:py-6"
+    <table
+      role="table"
+      className="w-full border-separate border-spacing-0 rounded-xl bg-white px-5 max-md:block md:px-4"
+    >
+      <thead role="rowgroup" className="max-md:sr-only">
+        <tr role="row" className="text-left text-sm text-muted">
+          {headings.map((heading) => (
+            <th
+              key={heading}
+              role="columnheader"
+              scope="col"
+              className="px-4 pt-5 pb-2 font-medium whitespace-nowrap"
             >
-              <td role="cell" className={`${cell} max-md:col-span-3 md:pl-0`}>
-                <a
-                  href={product.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-lg leading-snug font-bold underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink"
-                >
-                  {product.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <p className="mt-1">{product.retailer}</p>
-                <p className="mt-1 text-sm text-muted">
-                  {product.key_specs.join(", ")}
-                </p>
-              </td>
-              <td
-                role="cell"
-                className={`${cell} ${unit ? "" : "max-md:col-span-1"}`}
+              {heading}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="max-md:block">
+        {products.map((product, index) => (
+          <tr
+            key={`${product.retailer} ${product.name}`}
+            role="row"
+            className="max-md:grid max-md:grid-cols-3 max-md:gap-x-4 max-md:gap-y-4 max-md:border-line max-md:py-6 max-md:not-first:border-t md:[&>td]:border-t md:[&>td]:border-line"
+          >
+            <td role="cell" className={`${cell} max-md:col-span-3`}>
+              <span
+                className={`inline-block rounded px-2 pt-1.5 pb-2.5 text-5xl leading-[0.85] font-black whitespace-nowrap font-stretch-extra-condensed ${index === 0 ? "bg-shelf" : "-ml-2"}`}
               >
-                <span
-                  className={`inline-block min-w-28 rounded-md px-3 pt-2 pb-2.5 ${index === 0 ? "bg-shelf" : "bg-tint"}`}
-                >
-                  <span className="block text-4xl leading-none font-extrabold whitespace-nowrap font-stretch-condensed">
-                    <ShelfPrice
-                      text={
-                        product.unitCost === null
-                          ? formatPrice(product.price)
-                          : formatUnitCost(product.unitCost)
-                      }
+                <ShelfPrice
+                  text={
+                    unit
+                      ? formatUnitCost(product.unitCost!)
+                      : formatPrice(product.price)
+                  }
+                />
+              </span>
+              {unit && (
+                <span aria-hidden className="ml-2 text-sm text-muted md:hidden">
+                  {unitLabel[unit]}
+                </span>
+              )}
+            </td>
+            <td role="cell" className={`${cell} max-md:col-span-3`}>
+              <a
+                href={product.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg leading-snug font-bold decoration-2 underline-offset-4 hover:underline"
+              >
+                {product.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="mt-0.5 text-sm text-muted">
+                {product.retailer}. {product.key_specs.join(", ")}
+              </p>
+            </td>
+            {column && (
+              <td role="cell" className={`${cell} max-md:col-span-3 md:w-1/4`}>
+                <SmallLabel>{column.heading}</SmallLabel>
+                <span className="flex items-center gap-3">
+                  <span aria-hidden className="h-4 grow bg-tint">
+                    <span
+                      className={`block h-full origin-left motion-safe:animate-fill ${index === 0 ? "bg-shelf" : "bg-ink"}`}
+                      style={{ width: `${column.bars[index].share * 100}%` }}
                     />
                   </span>
-                  <span className="mt-1 block text-sm">
-                    {index === 0
-                      ? "Best value"
-                      : unit
-                        ? unitLabel[unit]
-                        : "full price"}
+                  <span className="w-16 font-bold whitespace-nowrap">
+                    {column.bars[index].text}
                   </span>
                 </span>
               </td>
-              {unit && (
-                <td role="cell" className={cell}>
-                  <span aria-hidden className={`${smallLabel} block`}>
-                    Price
-                  </span>
-                  {formatPrice(product.price)}
-                </td>
-              )}
+            )}
+            {unit && (
               <td role="cell" className={cell}>
-                <span aria-hidden className={`${smallLabel} block`}>
-                  Rating
-                </span>
-                {product.rating === null ? "Not rated" : `${product.rating} / 5`}
+                <SmallLabel>Price</SmallLabel>
+                {formatPrice(product.price)}
               </td>
-              <td
-                role="cell"
-                className={`${cell} ${unit ? "max-md:col-span-3 max-md:-mt-1" : ""}`}
-              >
-                <span aria-hidden className={smallLabel}>
-                  Value score{" "}
-                </span>
-                <span className="font-bold">{product.score}</span>
-                <span className="text-muted"> / 100</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
+            )}
+            <td role="cell" className={`${cell} whitespace-nowrap`}>
+              <SmallLabel>Rating</SmallLabel>
+              {product.rating === null ? "Not rated" : `${product.rating} / 5`}
+            </td>
+            <td role="cell" className={`${cell} font-bold`}>
+              <SmallLabel>Score</SmallLabel>
+              {product.score}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
