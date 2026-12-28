@@ -15,11 +15,11 @@ function reason(products: RankedProduct[], budget: number | null) {
     const gets = `£1 gets you ${formatAmount(perPound(winner), winner.unit_type)}.`;
     const least = others.toSorted((a, b) => perPound(a) - perPound(b))[0];
     return least && perPound(least) < perPound(winner)
-      ? `${gets} Spend it on ${least.name} and you get ${formatAmount(perPound(least), winner.unit_type)}.`
+      ? `${gets} £1 spent on ${least.name} gets you ${formatAmount(perPound(least), winner.unit_type)}.`
       : gets;
   }
   return budget !== null && budget > winner.price
-    ? `Leaves ${formatPrice(budget - winner.price)} of your ${formatBudget(budget)}.`
+    ? `You keep ${formatPrice(budget - winner.price)} of your ${formatBudget(budget)}.`
     : null;
 }
 
@@ -38,7 +38,7 @@ export function WinnerPanel({
       ? [[`Cost ${unitLabel[winner.unit_type]}`, formatUnitCost(winner.unitCost)]]
       : []),
     ["Rating", winner.rating === null ? "Not rated" : `${winner.rating} / 5`],
-    ["Value", `${winner.score} / 100`],
+    ["Value score", `${winner.score} / 100`],
   ];
 
   return (

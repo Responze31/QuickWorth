@@ -31,7 +31,7 @@ export const mockProducts: { keywords: string[]; products: Product[] }[] = [
       ["Pennant Loop on-ear headphones", 24.99, "Hartley Direct", 4.4, null, ["40 hour battery", "Bluetooth 5.2", "148g"]],
       ["Brackenfold B20 headphones", 17.5, "Pocket & Plug", 3.9, null, ["22 hour battery", "Bluetooth 5.0"]],
       ["Osier Quiet One headphones", 49, "Voltstore", 4.5, null, ["35 hour battery", "Noise cancelling", "Folds flat"]],
-      ["Dunmere Studio Air headphones", 32, "Hartley Direct", 4.6, null, ["30 hour battery", "Bluetooth 5.3", "Wired option"]],
+      ["Dunmere Studio Air headphones", 32, "Hartley Direct", 4.6, null, ["30 hour battery", "Bluetooth 5.3", "Works with a cable"]],
       ["Tarn Basic wireless headphones", 12.99, "Pocket & Plug", null, null, ["15 hour battery"]],
       ["Marlow Tempo Pro headphones", 89.99, "Voltstore", 4.8, null, ["60 hour battery", "Noise cancelling", "Spatial audio"]],
     ]),

@@ -1,6 +1,5 @@
 import {
   formatAmount,
-  formatBudget,
   formatPrice,
   formatUnitCost,
   unitLabel,
@@ -20,7 +19,7 @@ function barColumn(products: RankedProduct[], budget: number | null) {
   }
   if (budget === null) return null;
   return {
-    heading: `Left from ${formatBudget(budget)}`,
+    heading: "You keep",
     bars: products.map((p) => ({
       share: (budget - p.price) / budget,
       text: formatPrice(budget - p.price),
@@ -54,7 +53,7 @@ export function ResultsTable({
     ...(unit ? [`Cost ${unitLabel[unit]}`] : []),
     ...(column ? [column.heading] : []),
     "Rating",
-    "Value",
+    "Value score",
   ];
 
   return (
@@ -131,13 +130,13 @@ export function ResultsTable({
             )}
             <td role="cell" className={`${cell} whitespace-nowrap`}>
               <SmallLabel>Rating</SmallLabel>
-              {product.rating ?? "None"}
+              {product.rating ?? "Not rated"}
             </td>
             <td
               role="cell"
               className={`${cell} font-semibold ${index === 0 ? "text-accent" : ""}`}
             >
-              <SmallLabel>Value</SmallLabel>
+              <SmallLabel>Value score</SmallLabel>
               {product.score}
             </td>
           </tr>

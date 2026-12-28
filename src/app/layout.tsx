@@ -9,9 +9,9 @@ const plex = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "QuickWorth: best-value products for your budget",
+  title: "QuickWorth, best-value products for your budget",
   description:
-    "Type a product and a budget. Get five options ranked by price, rating and cost per unit.",
+    "Type a product and a budget. See five options ranked by price, rating and cost per unit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

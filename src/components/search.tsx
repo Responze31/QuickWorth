@@ -84,7 +84,7 @@ export function Search() {
         </ul>
 
         <p role="status" className="sr-only">
-          {state.status === "loading" && "Searching"}
+          {state.status === "loading" && `Searching for ${describe(state.request)}`}
           {state.status === "done" &&
             `${state.result.products.length} results for ${describe(state.request)}`}
         </p>
@@ -97,7 +97,7 @@ export function Search() {
               The search for {describe(state.request)} failed
             </h2>
             <p className="mt-2 text-muted">
-              Check your connection, then run it again.
+              Check your connection, then search again.
             </p>
             <button
               type="button"
@@ -112,7 +112,7 @@ export function Search() {
         {state.status === "done" && state.result.products.length === 0 && (
           <section>
             <h2 className="text-xl font-semibold">
-              Nothing found for {describe(state.request)}
+              No products found for {describe(state.request)}
             </h2>
             <p className="mt-2 text-muted">
               {state.request.budget === null
@@ -131,9 +131,9 @@ export function Search() {
               </h2>
               <p className="mt-1 text-sm text-muted">
                 {state.result.products[0].unitCost !== null
-                  ? "Value is 70% unit cost and 30% rating."
-                  : "Value is 60% rating and 40% price."}{" "}
-                Sample products, invented prices.
+                  ? "The value score is 70% unit cost and 30% rating."
+                  : "The value score is 60% rating and 40% price."}{" "}
+                These are sample products with invented prices.
               </p>
             </div>
             <WinnerPanel
