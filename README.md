@@ -1,4 +1,4 @@
-# SwiftWorth
+# QuickWorth
 
 Type a product and a budget, get the five best-value options ranked by price, rating and cost per unit.
 

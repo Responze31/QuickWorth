@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "SwiftWorth: best-value products for your budget",
+  title: "QuickWorth: best-value products for your budget",
   description:
     "Type a product and a budget. Get five options ranked by price, rating and cost per unit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${archivo.variable} antialiased`}>
+    <html lang="en-GB" className={`${plex.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

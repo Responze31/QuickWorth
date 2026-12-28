@@ -17,3 +17,9 @@ export async function searchProducts(
   );
   return rankProducts(match?.products ?? [], budget);
 }
+
+/** Shown on first load so the page never opens empty. */
+export const example = {
+  request: { query: "wireless headphones", budget: 50 },
+  result: rankProducts(mockProducts[0].products, 50),
+};
