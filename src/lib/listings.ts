@@ -1,6 +1,6 @@
 import type { Product, UnitType } from "./types";
 
-export type Listing = Pick<Product, "name" | "price" | "retailer" | "url" | "rating">;
+export type Listing = Pick<Product, "name" | "price" | "retailer" | "url" | "image" | "rating">;
 
 const units: Record<string, [UnitType, number]> = {
   g: ["g", 1],
@@ -37,8 +37,10 @@ export function parseListings(data: unknown): Listing[] {
   const rows = (data as { shopping?: unknown } | null)?.shopping;
   if (!Array.isArray(rows)) return [];
   return rows.flatMap((row) => {
-    const { title, source, price, rating, link } = row ?? {};
+    const { title, source, price, rating, link, imageUrl } = row ?? {};
     if (typeof title !== "string" || typeof source !== "string") return [];
+    // eBay rarely says when an item is second-hand. Bring it back with a used and refurbished option.
+    if (/^ebay\b/i.test(source)) return [];
     const pounds = String(price).match(/^£(\d[\d,]*(?:\.\d{1,2})?)$/);
     const amount = pounds ? Number(pounds[1].replaceAll(",", "")) : 0;
     if (amount <= 0) return [];
@@ -47,6 +49,7 @@ export function parseListings(data: unknown): Listing[] {
       price: amount,
       retailer: source.slice(0, 80),
       url: safeUrl(link, title, source),
+      image: /^https:\/\/encrypted-tbn\d\.gstatic\.com\//.test(imageUrl) ? imageUrl : null,
       rating: typeof rating === "number" && rating >= 0 && rating <= 5 ? rating : null,
     };
   });
@@ -56,7 +59,10 @@ export const toProduct = (listing: Listing, reading?: Reading): Product => ({
   ...listing,
   currency: "GBP",
   ...readSize(listing.name, reading),
-  key_specs: (reading?.key_specs ?? []).slice(0, 4).map((spec) => spec.slice(0, 60)),
+  // The LLM sometimes invents specs, so only keep those written in the title.
+  key_specs: (reading?.key_specs ?? [])
+    .filter((spec) => squash(spec) && squash(listing.name).includes(squash(spec)))
+    .slice(0, 3),
 });
 
 /** Trusts a size only when its numbers are in the title. */
@@ -69,6 +75,16 @@ function readSize(title: string, reading?: Reading) {
   if (pack !== 1 && !numbers.includes(pack)) return none;
   const [unit_type, scale] = units[reading.unit];
   return { unit_size: reading.amount * scale * pack, unit_type };
+}
+
+const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Keeps the cheapest listing of each title. */
+export function dropRepeats<T extends { name: string; price: number }>(products: T[]) {
+  const seen = new Set<string>();
+  return [...products]
+    .sort((a, b) => a.price - b.price)
+    .filter(({ name }) => !seen.has(squash(name)) && seen.add(squash(name)));
 }
 
 export function median(values: number[]) {
@@ -90,9 +106,18 @@ export function dropTooCheap<T extends { price: number }>(products: T[]) {
   return products.filter((p) => p.price >= middle * 0.4);
 }
 
-/** True when the title has every model code in the search, so "XY3" matches "X Y 3 (blue)". */
+/** True when the title has every model code in the search, or every word when there is no code. */
 export function sameModel(query: string, title: string) {
-  const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const codes = query.split(/\s+/).map(squash).filter((word) => /[a-z]/.test(word) && /\d/.test(word));
-  return codes.length > 0 && codes.every((code) => squash(title).includes(code));
+  const words = query.split(/\s+/).map(squash).filter(Boolean);
+  const codes = words.filter((word) => /[a-z]/.test(word) && /\d/.test(word));
+  return (codes.length ? codes : words).every((word) => squash(title).includes(word));
+}
+
+const VERSIONS = /\b(pro|max|plus|mini|ultra|lite|slim|se|fe)\b/g;
+
+/** False when only one of the two names a version, such as "Pro", which makes it a different product. */
+export function sameVersion(query: string, title: string) {
+  const versions = (text: string) =>
+    [...new Set(text.toLowerCase().match(VERSIONS))].sort().join(" ");
+  return versions(query) === versions(title);
 }

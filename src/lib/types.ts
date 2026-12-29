@@ -7,6 +7,7 @@ export type Product = {
   currency: "GBP";
   retailer: string;
   url: string;
+  image: string | null;
   rating: number | null;
   unit_size: number | null;
   unit_type: UnitType | null;
@@ -29,6 +30,8 @@ export type SearchResult = {
 export type SearchMode = "same" | "alternative";
 
 export type SearchResponse = SearchResult & {
+  /** The cheapest match over budget, when nothing is within it. */
+  closest: Product | null;
   /** Middle price of the product searched for, when looking for alternatives to it. */
   usualPrice: number | null;
   /** False when the LLM was unavailable and the listings are in Google's order. */

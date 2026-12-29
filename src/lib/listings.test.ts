@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { type Reading, dropTooCheap, looksUsed, median, parseListings, sameModel, toProduct } from "./listings";
+import { type Reading, dropRepeats, dropTooCheap, looksUsed, median, parseListings, sameModel, sameVersion, toProduct } from "./listings";
 import { nameFromLink } from "./query";
 import { rankProducts } from "./rank";
 
@@ -12,6 +12,12 @@ test("keeps pound prices and drops everything else", () => {
   expect(kept.map((l) => l.price)).toEqual([1299.5]);
   expect(parseListings({ error: "x" })).toEqual([]);
   expect(parseListings(null)).toEqual([]);
+});
+
+test("leaves out eBay", () => {
+  const sources = ["eBay", "eBay - seller1", "Shop"];
+  const kept = parseListings({ shopping: sources.map((source) => ({ ...row, source })) });
+  expect(kept.map((l) => l.retailer)).toEqual(["Shop"]);
 });
 
 test("replaces unsafe and missing links", () => {
@@ -57,5 +63,20 @@ test("spots used items and prices too low to be real", () => {
 test("recognises the same model written differently", () => {
   expect(sameModel("acme xy3 kettle", "Acme XY 3 Kettle, blue")).toBe(true);
   expect(sameModel("acme xy3 kettle", "Acme XY2 Kettle")).toBe(false);
-  expect(sameModel("olive oil", "Olive oil")).toBe(false);
+  expect(sameModel("acme 17", "Acme 17 256GB")).toBe(true);
+  expect(sameModel("acme 17", "Acme 16")).toBe(false);
+});
+
+test("tells versions of a model apart", () => {
+  expect(sameVersion("acme 17", "Acme 17 256GB Blue")).toBe(true);
+  expect(sameVersion("acme 17", "Acme 17 Pro Max")).toBe(false);
+  expect(sameVersion("acme 17 pro", "Acme 17")).toBe(false);
+  expect(sameVersion("acme 17 pro", "Acme Pro 17")).toBe(true);
+});
+
+test("drops invented specs and repeated listings", () => {
+  const [listing] = parseListings({ shopping: [row] });
+  expect(toProduct(listing, { ...reading, key_specs: ["6 x 500ml", "2GB RAM"] }).key_specs).toEqual(["6 x 500ml"]);
+  const repeats = [{ name: "Acme 1", price: 5 }, { name: "acme-1", price: 4 }, { name: "Acme 2", price: 6 }];
+  expect(dropRepeats(repeats).map((p) => p.price)).toEqual([4, 6]);
 });

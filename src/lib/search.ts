@@ -1,20 +1,22 @@
 import {
   type Listing,
   type Reading,
+  dropRepeats,
   dropTooCheap,
   kinds,
   looksUsed,
   median,
   parseListings,
   sameModel,
+  sameVersion,
   toProduct,
   unitNames,
 } from "./listings";
 import { rankProducts } from "./rank";
 import { cached } from "./redis";
-import type { SearchMode, SearchResponse } from "./types";
+import type { Product, SearchMode, SearchResponse } from "./types";
 
-const shop = (query: string) => cached("shop", query, () => fetchListings(query));
+const shop = (query: string) => cached("shopping", query, () => fetchListings(query));
 
 async function fetchListings(query: string): Promise<Listing[]> {
   const response = await fetch("https://google.serper.dev/shopping", {
@@ -30,13 +32,24 @@ async function fetchListings(query: string): Promise<Listing[]> {
   return parseListings(await response.json());
 }
 
-const model = "openai/gpt-oss-20b";
+// The larger model takes over when the first one fails. Each has its own free limit.
+const models = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"];
 
 /** The only place that talks to the LLM, so changing provider means changing this. */
 const ask = <T>(system: string, input: unknown, properties: object) =>
-  cached("ask", [model, system, input, properties], () => fetchAnswer<T>(system, input, properties));
+  cached("ask", [models, system, input, properties], () =>
+    fetchAnswer<T>(models[0], system, input, properties).catch((error) => {
+      console.error("Trying the larger model:", error);
+      return fetchAnswer<T>(models[1], system, input, properties);
+    }),
+  );
 
-async function fetchAnswer<T>(system: string, input: unknown, properties: object): Promise<T> {
+async function fetchAnswer<T>(
+  model: string,
+  system: string,
+  input: unknown,
+  properties: object,
+): Promise<T> {
   const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -59,7 +72,10 @@ async function fetchAnswer<T>(system: string, input: unknown, properties: object
     }),
     signal: AbortSignal.timeout(15_000),
   });
-  if (!response.ok) throw new Error(`Groq returned ${response.status}`);
+  if (!response.ok) {
+    const code = (await response.json().catch(() => null))?.error?.code;
+    throw new Error(`Groq returned ${response.status} ${code}`);
+  }
   return JSON.parse((await response.json()).choices[0].message.content);
 }
 
@@ -72,7 +88,7 @@ const object = (properties: object) => ({
 
 async function describe(query: string) {
   return ask<{ specific: boolean; generic_query: string }>(
-    "You help shoppers find cheaper alternatives. specific: true if the search names a brand or model, false if it only names a type of product. generic_query: a short shopping search for the same type of product with its most important specs, without any brand or model name.",
+    "You help shoppers find cheaper alternatives. specific: true if the search names a brand or model, false if it only names a type of product. generic_query: the everyday category the product belongs to, in 1 to 5 words, so that a search for it finds competing brands. Never use a brand, product line or model name. Keep the words that define its kind, such as how it is powered, worn or prepared. Only include a size or number that is written in the search.",
     { search: query },
     { specific: { type: "boolean" }, generic_query: { type: "string" } },
   );
@@ -84,7 +100,7 @@ async function read(query: string, titles: string[]) {
 specific: true if the search names a brand or model, false if it only names a type of product.
 kind is one of:
 "same": the product searched for. If the search names a model, the listing must be that exact model from that brand. If the search only names a type of product, every product of that type is "same".
-"similar": a different brand or model that does the same main job as the product searched for.
+"similar": a different brand or model of the same type of product, whatever its price or quality.
 "accessory": a part, case, refill, charger or add-on for the product.
 "used": second-hand, refurbished or broken, or sold by a second-hand shop.
 "imitation": uses the model name without the brand, or has a title that describes a generic copy.
@@ -109,28 +125,33 @@ key_specs: up to 3 short specs copied from the title, such as size, power or mat
   );
 }
 
-async function readListings(query: string, listings: Listing[]) {
+/** The listings that really are what was searched for. */
+async function findMatches(query: string, listings: Listing[]) {
   const { specific, listings: readings } = await read(
     query,
     listings.map((l) => `${l.name} (sold by ${l.retailer})`),
   );
   const byIndex = new Map(readings.map((r) => [r.index, r]));
-  const pick = (kind: Reading["kind"]) =>
-    listings.flatMap((listing, i) => {
-      const reading = byIndex.get(i);
-      return reading?.kind === kind && !(looksUsed(listing) && !looksUsed({ name: query }))
-        ? toProduct(listing, reading)
-        : [];
-    });
-  const same = pick("same");
-  return { same: specific ? dropTooCheap(same) : same, similar: pick("similar").filter((p) => !sameModel(query, p.name)) };
+  const same = listings.flatMap((listing, i) => {
+    const reading = byIndex.get(i);
+    return reading?.kind === "same" && !(looksUsed(listing) && !looksUsed({ name: query }))
+      ? toProduct(listing, reading)
+      : [];
+  });
+  return specific ? dropTooCheap(same.filter((p) => sameVersion(query, p.name))) : same;
+}
+
+function rank(products: Product[], budget: number | null, priceOnly = false) {
+  const result = rankProducts(products, budget, 5, priceOnly);
+  const cheapest = [...products].sort((a, b) => a.price - b.price)[0] ?? null;
+  return { ...result, closest: result.matched ? null : cheapest };
 }
 
 async function findSame(query: string, budget: number | null): Promise<SearchResponse> {
   const listings = await shop(query);
   try {
-    const { same } = await readListings(query, listings);
-    return { ...rankProducts(same, budget, 5, true), usualPrice: null, checked: true };
+    const same = await findMatches(query, listings);
+    return { ...rank(same, budget, true), usualPrice: null, checked: true };
   } catch (error) {
     // Without the LLM we can't tell a product from its accessories, so keep Google's order.
     console.error("Showing unchecked listings:", error);
@@ -138,6 +159,7 @@ async function findSame(query: string, budget: number | null): Promise<SearchRes
     return {
       products: affordable.slice(0, 5).map((l) => ({ ...toProduct(l), unitCost: null, score: 0 })),
       matched: affordable.length,
+      closest: null,
       usualPrice: null,
       checked: false,
     };
@@ -147,16 +169,23 @@ async function findSame(query: string, budget: number | null): Promise<SearchRes
 async function findAlternatives(query: string, budget: number | null): Promise<SearchResponse> {
   const [original, { specific, generic_query }] = await Promise.all([shop(query), describe(query)]);
   if (!specific) {
-    const { same } = await readListings(query, original);
-    return { ...rankProducts(same, budget), usualPrice: null, checked: true };
+    const matches = await findMatches(query, original);
+    return { ...rank(dropRepeats(matches), budget), usualPrice: null, checked: true };
   }
 
-  // 20 from each search keeps the request inside Groq's free limit of 8,000 tokens a minute.
-  const listings = [...original.slice(0, 20), ...(await shop(generic_query)).slice(0, 20)];
-  const { same, similar } = await readListings(query, listings);
+  const category = budget === null ? generic_query : `${generic_query} under £${budget}`;
+  const [same, rivals] = await Promise.all([
+    findMatches(query, original),
+    shop(category).then((listings) => findMatches(generic_query, listings)),
+  ]);
   const usualPrice = median(same.map((p) => p.price));
-  const cheaper = similar.filter((p) => usualPrice === null || p.price < usualPrice);
-  return { ...rankProducts(cheaper, budget), usualPrice, checked: true };
+  // Under a fifth of the usual price, it's no longer a fair swap.
+  const cheaper = rivals.filter(
+    (p) =>
+      !sameModel(query, p.name) &&
+      (usualPrice === null || (p.price < usualPrice && p.price >= usualPrice / 5)),
+  );
+  return { ...rank(dropRepeats(cheaper), budget), usualPrice, checked: true };
 }
 
 export const search = (query: string, budget: number | null, mode: SearchMode) =>
