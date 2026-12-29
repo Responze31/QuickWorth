@@ -1,0 +1,61 @@
+import { expect, test } from "vitest";
+import { type Reading, dropTooCheap, looksUsed, median, parseListings, sameModel, toProduct } from "./listings";
+import { nameFromLink } from "./query";
+import { rankProducts } from "./rank";
+
+const row = { title: "Item 6 x 500ml", source: "Shop", price: "£1,299.50", link: "https://a.co/x", rating: 4 };
+const reading: Reading = { index: 0, kind: "same", amount: 500, unit: "ml", pack: 6, key_specs: [] };
+
+test("keeps pound prices and drops everything else", () => {
+  const prices = ["£1,299.50", "$5.00", "£20/mo", "£0.00", undefined];
+  const kept = parseListings({ shopping: [null, ...prices.map((price) => ({ ...row, price }))] });
+  expect(kept.map((l) => l.price)).toEqual([1299.5]);
+  expect(parseListings({ error: "x" })).toEqual([]);
+  expect(parseListings(null)).toEqual([]);
+});
+
+test("replaces unsafe and missing links", () => {
+  for (const link of ["javascript:alert(1)", undefined])
+    expect(parseListings({ shopping: [{ ...row, link }] })[0].url).toMatch(/^https:\/\/www\.google\.com\//);
+});
+
+test("multiplies packs and rejects sizes that aren't in the title", () => {
+  const [listing] = parseListings({ shopping: [row] });
+  expect(toProduct(listing, reading).unit_size).toBe(3000);
+  expect(toProduct(listing, { ...reading, amount: 50 }).unit_size).toBeNull();
+  expect(toProduct(listing, { ...reading, pack: 5 }).unit_size).toBeNull();
+});
+
+test("puts the cheapest first when only price matters", () => {
+  const listings = parseListings({
+    shopping: [{ ...row, price: "£10.00", rating: 5 }, { ...row, price: "£9.00", rating: undefined }],
+  });
+  const ranked = rankProducts(listings.map((l) => toProduct(l)), null, 5, true);
+  expect(ranked.products[0].price).toBe(9);
+});
+
+test("reads the name from a link", () => {
+  expect(nameFromLink("https://shop.com/Acme-Kettle-1-7L/dp/B0ABC?ref=1")).toBe("Acme Kettle 1 7L");
+  expect(nameFromLink("https://shop.com/dp/B0ABC")).toBeNull();
+  expect(nameFromLink("acme kettle")).toBe("acme kettle");
+});
+
+test("finds the middle price", () => {
+  expect(median([9, 1, 5])).toBe(5);
+  expect(median([4, 2])).toBe(3);
+  expect(median([])).toBeNull();
+});
+
+test("spots used items and prices too low to be real", () => {
+  expect(looksUsed({ name: "Kettle, refurbished" })).toBe(true);
+  expect(looksUsed({ name: "Kettle", retailer: "Cash Converters" })).toBe(true);
+  expect(looksUsed({ name: "Unused kettle", retailer: "Shop" })).toBe(false);
+  expect(dropTooCheap([{ price: 10 }, { price: 90 }, { price: 100 }])).toHaveLength(2);
+  expect(dropTooCheap([])).toEqual([]);
+});
+
+test("recognises the same model written differently", () => {
+  expect(sameModel("acme xy3 kettle", "Acme XY 3 Kettle, blue")).toBe(true);
+  expect(sameModel("acme xy3 kettle", "Acme XY2 Kettle")).toBe(false);
+  expect(sameModel("olive oil", "Olive oil")).toBe(false);
+});

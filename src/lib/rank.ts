@@ -25,6 +25,8 @@ export function rankProducts(
   products: Product[],
   budget: number | null,
   limit = 5,
+  /** For listings of one product, where the rating says nothing about which to buy. */
+  priceOnly = false,
 ): SearchResult {
   const affordable = products.filter(
     (p) => p.price > 0 && (budget === null || p.price <= budget),
@@ -36,7 +38,7 @@ export function rankProducts(
   );
   const cost = (p: Product) => (comparable ? unitCost(p)! : p.price);
   const lowest = Math.min(...affordable.map(cost));
-  const priceWeight = comparable ? 0.7 : 0.4;
+  const priceWeight = priceOnly ? 1 : comparable ? 0.7 : 0.4;
 
   const ranked = affordable
     .map((p) => ({

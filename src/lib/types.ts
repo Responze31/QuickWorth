@@ -25,3 +25,12 @@ export type SearchResult = {
   /** How many listings were within budget before the top 5 were taken. */
   matched: number;
 };
+
+export type SearchMode = "same" | "alternative";
+
+export type SearchResponse = SearchResult & {
+  /** Middle price of the product searched for, when looking for alternatives to it. */
+  usualPrice: number | null;
+  /** False when the LLM was unavailable and the listings are in Google's order. */
+  checked: boolean;
+};

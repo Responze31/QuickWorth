@@ -13,3 +13,14 @@ export function splitBudget(text: string): {
     budget: match ? Number(match[1] ?? match[2]) : null,
   };
 }
+
+/** Reads the product name out of a shop link. Other text is returned as it is. The link is never opened. */
+export function nameFromLink(text: string): string | null {
+  if (!/^https?:\/\//i.test(text)) return text;
+  if (!URL.canParse(text)) return null;
+  const names = new URL(text).pathname
+    .split("/")
+    .map((part) => part.replace(/\.\w+$/, "").replace(/%[0-9a-f]{2}|[-_+]/gi, " ").trim())
+    .filter((part) => /[a-z]{2,}.* /i.test(part));
+  return names.sort((a, b) => b.length - a.length)[0] ?? null;
+}
