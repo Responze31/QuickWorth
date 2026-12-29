@@ -27,23 +27,15 @@ body {
  * scroll position and transitions play the change. Movement uses only transform, translate and
  * opacity, so the browser can run it on the GPU.
  */
-@property --stay {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-
 .scene {
-  --mx: 0;
-  --my: 0;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --move: 900ms var(--ease);
+  --move: 750ms var(--ease);
   --slide: 450ms var(--ease);
   --size: clamp(2.75rem, 8.2vw, 6.75rem);
   --column: min(13.4vw, 9rem);
   --floor: 34svh;
   --grow: 2.3;
-  height: 310svh;
+  height: 265svh;
 }
 
 .stage {
@@ -60,6 +52,7 @@ body {
   inset: -4rem 0 0;
   background: white;
   border-radius: 4rem 4rem 0 0;
+  will-change: transform;
   transition: transform var(--move);
 }
 
@@ -93,22 +86,30 @@ body {
   z-index: 2;
   top: 50%;
   left: 50%;
-  width: var(--size);
-  margin: calc(var(--size) / -2);
+  --width: var(--size);
+  --scale: 1;
+  width: var(--width);
+  margin: calc(var(--width) / -2);
   will-change: transform;
   transition: transform var(--move);
 }
 
+/* Drawn at its largest size and shrunk until the end, so it stays sharp when it grows. */
+.tile[data-winner] {
+  --width: calc(var(--size) * var(--grow));
+  --scale: calc(1 / var(--grow));
+}
+
 .scene[data-scene="search"] .tile {
-  transform: translate(calc(var(--sx) * 1vw), calc(var(--sy) * 1svh));
+  transform: translate(calc(var(--sx) * 1vw), calc(var(--sy) * 1svh)) scale(var(--scale));
 }
 
 .scene[data-scene="gather"] .tile {
-  transform: translate(var(--row), 6svh);
+  transform: translate(var(--row), 6svh) scale(var(--scale));
 }
 
 .scene[data-scene="prices"] .tile {
-  transform: translate(var(--row), calc(var(--floor) * (1 - var(--price))));
+  transform: translate(var(--row), calc(var(--floor) * (1 - var(--price)))) scale(var(--scale));
 }
 
 .scene[data-scene="end"] .tile {
@@ -117,7 +118,7 @@ body {
 
 .scene[data-scene="end"] .tile[data-winner] {
   z-index: 3;
-  transform: translate(0, 8svh) scale(var(--grow));
+  transform: translate(0, 8svh);
 }
 
 /* The others clear the way before the cheapest tile moves in, and return after it leaves. */
@@ -127,53 +128,54 @@ body {
 }
 
 .tile-drift {
-  translate: calc(var(--mx) * var(--drift) * -3rem) calc(var(--my) * var(--drift) * -3rem);
-  transition: translate 500ms ease-out;
+  will-change: transform;
 }
 
-.scene:not([data-scene="search"]) .tile-drift {
-  translate: 0 0;
-}
-
+/* Tiles only float upwards, so they never dip into their bars. Fixed keyframes run on the GPU. */
 .tile-face {
-  --stay: 0;
-  display: grid;
-  place-items: center;
+  position: relative;
   aspect-ratio: 1;
   border-radius: 27%;
   background: var(--color-deep);
-  transition:
-    background-color 500ms,
-    --stay 500ms ease-out;
   animation:
     pop 600ms var(--ease) calc(var(--i) * 50ms) backwards,
     float 3s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
-  animation-play-state: running, paused;
 }
 
-.scene[data-scene="search"] .tile-face {
-  --stay: 1;
-  animation-play-state: running;
-}
-
-.scene:is([data-scene="prices"], [data-scene="end"]) .tile[data-winner] .tile-face {
+.tile[data-winner] .tile-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--color-blue);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.scene:is([data-scene="prices"], [data-scene="end"]) .tile[data-winner] .tile-face::before {
+  opacity: 1;
 }
 
 /* The same shape in every tile for one product, a different one in each for alternatives. */
 .tile-shape {
-  width: 48%;
-  aspect-ratio: 1;
+  position: absolute;
+  inset: 26%;
   border-radius: 50%;
   background: white;
-  transition:
-    border-radius 450ms var(--ease),
-    rotate 450ms var(--ease);
+  transition: transform var(--slide);
 }
 
-.scene[data-mode="alternative"] .tile-shape {
+.tile-shape[data-other] {
   border-radius: var(--shape);
-  rotate: var(--turn);
+}
+
+.scene[data-mode="same"] .tile-shape[data-other],
+.scene[data-mode="alternative"] .tile-shape:not([data-other]) {
+  transform: rotate(var(--turn)) scale(0);
+}
+
+.scene[data-mode="alternative"] .tile-shape[data-other] {
+  transform: rotate(var(--turn));
 }
 
 /* Each bar slides up from behind the floor by its own height, the distance its tile rises. */
@@ -193,6 +195,7 @@ body {
   height: calc(var(--floor) * var(--price));
   margin-left: calc(var(--size) / -2);
   transform: translate(calc((var(--i) - 3) * var(--column)), 100%);
+  will-change: transform;
   transition: transform var(--move);
 }
 
@@ -313,6 +316,7 @@ body {
   width: min(51rem, 100vw - 2.5rem);
   transform: translate(-50%, 0);
   transform-origin: top;
+  will-change: transform;
   transition: transform var(--move);
 }
 
@@ -322,37 +326,42 @@ body {
 
 .search-bar {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   padding: 0.7rem;
   border-radius: 1.5rem;
   background: white;
   font-size: 1.25rem;
-  transition:
-    background-color 400ms,
-    scale 300ms var(--ease);
+  transition: scale 300ms var(--ease);
 }
 
-.search-bar::before {
+/* Two layers that fade, because fading a shadow or a colour redraws it on every frame. */
+.search-bar::before,
+.search-bar::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 1.5rem 3.5rem rgb(13 27 76 / 0.35);
   transition: opacity 300ms;
 }
 
+.search-bar::after {
+  background: var(--color-mist);
+}
+
+.search-bar::before {
+  box-shadow: 0 1.5rem 3.5rem rgb(13 27 76 / 0.35);
+}
+
+.scene[data-scene="search"] .search-bar::after,
 .scene:not([data-scene="search"]) .search-bar::before {
   opacity: 0;
 }
 
 .search-bar:focus-within {
   scale: 1.02;
-}
-
-.scene:not([data-scene="search"]) .search-bar {
-  background: var(--color-mist);
 }
 
 .search-bar input {
@@ -439,6 +448,7 @@ body {
   pointer-events: none;
   opacity: 0;
   transform: translateY(2.5rem);
+  will-change: transform, opacity;
   transition:
     transform 250ms ease-in,
     opacity 200ms;
@@ -551,10 +561,10 @@ body {
 
 @keyframes float {
   from {
-    translate: 0 calc(var(--stay) * -0.5rem);
+    translate: 0 0;
   }
   to {
-    translate: 0 calc(var(--stay) * 0.5rem);
+    translate: 0 -0.75rem;
   }
 }
 

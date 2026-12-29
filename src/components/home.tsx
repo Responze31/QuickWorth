@@ -39,30 +39,75 @@ function useScenes() {
   useEffect(() => {
     const root = ref.current!;
     let current = 0;
+    let length = 1;
+    let down = true;
+    let turn = 0;
 
     const pick = () => {
-      const length = (root.offsetHeight - innerHeight) / (scenes.length - 1);
       const position = scrollY / length;
-      // The extra 0.05 stops the scene flickering when the scroll rests on a boundary.
-      if (Math.abs(position - current) < 0.55) return;
+      // A new direction counts after a tenth of a scene, so a resting finger can't flip the scene.
+      if (down ? position > turn : position < turn) turn = position;
+      else if (Math.abs(position - turn) > 0.1) {
+        down = !down;
+        turn = position;
+      }
+      // The next scene starts a third of the way there, whichever way the scroll is going.
+      const next = down
+        ? Math.max(current, Math.ceil(position - 0.35))
+        : Math.min(current, Math.floor(position + 0.35));
+      if (next === current) return;
       root.dataset.from = scenes[current];
-      current = Math.max(0, Math.min(scenes.length - 1, Math.round(position)));
+      current = Math.max(0, Math.min(scenes.length - 1, next));
       root.dataset.scene = scenes[current];
+      wake();
     };
-    const drift = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || current > 0) return;
-      root.style.setProperty("--mx", (event.clientX / innerWidth - 0.5).toFixed(3));
-      root.style.setProperty("--my", (event.clientY / innerHeight - 0.5).toFixed(3));
+    const measure = () => {
+      length = (root.offsetHeight - innerHeight) / (scenes.length - 1);
+      pick();
     };
 
-    pick();
+    // Tiles lean away from the mouse. Only the tiles are written to, once a frame, until they settle.
+    const leaning = [...root.querySelectorAll<HTMLElement>(".tile-drift")];
+    const mouse = { x: 0, y: 0 };
+    const lean = { x: 0, y: 0 };
+    let frame = 0;
+    let last = 0;
+    const step = (now: number) => {
+      const goal = current === 0 ? mouse : { x: 0, y: 0 };
+      const amount = 1 - Math.exp(-Math.min(now - last, 50) / 110);
+      last = now;
+      lean.x += (goal.x - lean.x) * amount;
+      lean.y += (goal.y - lean.y) * amount;
+      const settled = Math.hypot(goal.x - lean.x, goal.y - lean.y) < 0.001;
+      if (settled) Object.assign(lean, goal);
+      leaning.forEach((tile, i) => {
+        const reach = tiles[i].drift * -48;
+        tile.style.transform = `translate(${lean.x * reach}px, ${lean.y * reach}px)`;
+      });
+      frame = settled ? 0 : requestAnimationFrame(step);
+    };
+    const wake = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || current > 0 || still.matches) return;
+      mouse.x = event.clientX / innerWidth - 0.5;
+      mouse.y = event.clientY / innerHeight - 0.5;
+      wake();
+    };
+
+    measure();
     addEventListener("scroll", pick, { passive: true });
-    addEventListener("resize", pick);
-    addEventListener("pointermove", drift, { passive: true });
+    addEventListener("resize", measure);
+    addEventListener("pointermove", move, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       removeEventListener("scroll", pick);
-      removeEventListener("resize", pick);
-      removeEventListener("pointermove", drift);
+      removeEventListener("resize", measure);
+      removeEventListener("pointermove", move);
     };
   }, []);
 
@@ -101,7 +146,6 @@ export function Home() {
                   "--y": tile.y,
                   "--phone-x": tile.phone[0],
                   "--phone-y": tile.phone[1],
-                  "--drift": tile.drift,
                   "--shape": tile.shape,
                   "--turn": `${tile.turn}deg`,
                 } as CSSProperties
@@ -110,6 +154,7 @@ export function Home() {
               <div className="tile-drift">
                 <div className="tile-face">
                   <div className="tile-shape" />
+                  <div className="tile-shape" data-other />
                 </div>
               </div>
             </div>
