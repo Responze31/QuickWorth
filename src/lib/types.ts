@@ -37,3 +37,6 @@ export type SearchResponse = SearchResult & {
   /** False when the LLM was unavailable and the listings are in Google's order. */
   checked: boolean;
 };
+
+/** What `/api/search` sends back: the results, with the product name and budget it understood. */
+export type SearchReply = SearchResponse & { query: string; budget: number | null };

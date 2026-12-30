@@ -2,7 +2,7 @@
 
 Search any product. QuickWorth finds the same one at a lower price, or a cheaper alternative with similar specs.
 
-The home page is built. Live search is not connected yet.
+Live at https://quick-worth.vercel.app
 
 ## Run it
 
@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The home page needs no API keys. `npm run check-env` lists the keys that live search will need.
+Open http://localhost:3000. Searching needs the API keys in `.env.local`. `npm run check-env` lists any that are missing.
 
 ## How the value score works
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-
-type Mode = "same" | "alternative";
+import Link from "next/link";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import type { SearchMode, SearchReply } from "@/lib/types";
+import { Results } from "./results";
 
 const copy = {
   same: {
@@ -16,7 +17,7 @@ const copy = {
     steps: ["Search any product", "Line up similar specs", "Buy the better deal"],
   },
 };
-const modes: Mode[] = ["same", "alternative"];
+const modes: SearchMode[] = ["same", "alternative"];
 
 // Scattered positions are offsets from the centre in vw and svh. `phone` clears the taller form.
 // Tiles are in price order, cheapest first. Both x columns also ascend, so no two paths cross.
@@ -32,12 +33,44 @@ const tiles = [
 
 const scenes = ["search", "gather", "prices", "end"];
 
-/** Picks the scene from the scroll position. CSS transitions play it, so it always finishes. */
-function useScenes() {
+/** What the page shows once someone searches. Null while it is the scrolling home page. */
+type View =
+  | { status: "loading" }
+  | { status: "done"; reply: SearchReply; mode: SearchMode }
+  | { status: "failed"; error: string };
+
+async function fetchResults(query: string, budget: number | null, mode: SearchMode, signal: AbortSignal) {
+  const response = await fetch("/api/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, budget, mode }),
+    signal,
+  }).catch((error) => {
+    if (signal.aborted) throw error;
+    throw new Error("We couldn't connect. Check your internet and try again.");
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body)
+    throw new Error(body?.error ?? "Search isn't working right now. Try again in a minute.");
+  return body as SearchReply;
+}
+
+/**
+ * Picks the scene from the scroll position, or from the search while there is one.
+ * CSS transitions play it, so it always finishes.
+ */
+function useScenes(status: View["status"] | null) {
   const ref = useRef<HTMLDivElement>(null);
+  const searching = status !== null;
 
   useEffect(() => {
+    if (status) ref.current!.dataset.scene = status === "loading" ? "gather" : "results";
+  }, [status]);
+
+  useEffect(() => {
+    if (searching) return;
     const root = ref.current!;
+    root.dataset.scene = scenes[0];
     let current = 0;
     let length = 1;
     let down = true;
@@ -108,17 +141,67 @@ function useScenes() {
       removeEventListener("scroll", pick);
       removeEventListener("resize", measure);
       removeEventListener("pointermove", move);
+      for (const tile of leaning) tile.style.transform = "";
     };
-  }, []);
+  }, [searching]);
 
   return ref;
 }
 
 export function Home() {
-  const scene = useScenes();
+  const [view, setView] = useState<View | null>(null);
+  const scene = useScenes(view?.status ?? null);
   const input = useRef<HTMLInputElement>(null);
-  const [mode, setMode] = useState<Mode>("same");
-  const [message, setMessage] = useState("");
+  const price = useRef<HTMLInputElement>(null);
+  const request = useRef<AbortController>(null);
+  const [mode, setMode] = useState<SearchMode>("same");
+
+  /** Shows what the address says: a search, or the home page. */
+  const open = useCallback(async () => {
+    request.current?.abort();
+    const params = new URLSearchParams(location.search);
+    const query = params.get("q")?.trim() ?? "";
+    const budget = Number(params.get("max")) || null;
+    const find = params.get("find") === "alternative" ? "alternative" : "same";
+    input.current!.value = query;
+    price.current!.value = budget ? String(budget) : "";
+    setMode(find);
+    if (!query) return setView(null);
+
+    const { signal } = (request.current = new AbortController());
+    setView({ status: "loading" });
+    scrollTo(0, 0);
+    try {
+      const reply = await fetchResults(query, budget, find, signal);
+      if (!signal.aborted) setView({ status: "done", reply, mode: find });
+    } catch (error) {
+      if (!signal.aborted) setView({ status: "failed", error: (error as Error).message });
+    }
+  }, []);
+
+  // Searches live in the address, so Back, refresh and shared links all work.
+  useEffect(() => {
+    const first = setTimeout(() => {
+      if (new URLSearchParams(location.search).has("q")) void open();
+    });
+    addEventListener("popstate", open);
+    return () => {
+      clearTimeout(first);
+      removeEventListener("popstate", open);
+      request.current?.abort();
+    };
+  }, [open]);
+
+  function go(address: string) {
+    if (address !== location.pathname + location.search) history.pushState(null, "", address);
+    void open();
+  }
+
+  function submit(find: SearchMode) {
+    const params = new URLSearchParams({ q: input.current!.value.trim(), find });
+    if (price.current!.value) params.set("max", price.current!.value);
+    go(`/?${params}`);
+  }
 
   function startSearch() {
     input.current?.focus({ preventScroll: true });
@@ -126,11 +209,29 @@ export function Home() {
   }
 
   return (
-    <div ref={scene} className="scene" data-mode={mode} data-scene="search">
+    <div
+      ref={scene}
+      className="scene"
+      data-mode={mode}
+      data-scene="search"
+      data-view={view?.status}
+    >
       <div className="stage">
         <div className="sheet" aria-hidden />
 
-        <header className="brand">QuickWorth</header>
+        <header className="brand">
+          <Link
+            href="/"
+            prefetch={false}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+              event.preventDefault();
+              go("/");
+            }}
+          >
+            QuickWorth
+          </Link>
+        </header>
 
         <div className="tiles" aria-hidden>
           {tiles.map((tile, i) => (
@@ -205,8 +306,8 @@ export function Home() {
             }}
             onSubmit={(event) => {
               event.preventDefault();
-              // shortcut: no backend yet, replace with a call to /api/search on Day 2.
-              setMessage("Live search isn't connected yet.");
+              (document.activeElement as HTMLElement | null)?.blur();
+              submit(mode);
             }}
           >
             <div className="search-bar">
@@ -217,11 +318,11 @@ export function Home() {
                 maxLength={300}
                 placeholder="Product name or link"
                 aria-label="Product name or link"
-                onChange={() => setMessage("")}
               />
               <label className="search-price">
                 <span aria-hidden>£</span>
                 <input
+                  ref={price}
                   type="number"
                   inputMode="decimal"
                   min="0.01"
@@ -232,16 +333,32 @@ export function Home() {
               </label>
               <button type="submit">Search</button>
             </div>
-            <p
-              role="status"
-              className="search-message"
-              data-show={message !== ""}
-            >
-              {message}
-            </p>
           </form>
 
-          <ol className="steps">
+          <p role="status" className="searching" data-show={view?.status === "loading"}>
+            {view?.status === "loading" && "Checking prices"}
+          </p>
+          {view?.status === "done" && (
+            <Results
+              reply={view.reply}
+              mode={view.mode}
+              onSwitch={() => submit(view.mode === "same" ? "alternative" : "same")}
+            />
+          )}
+          {view?.status === "failed" && (
+            <section className="results results-empty" role="alert">
+              <div>
+                <h1>{view.error}</h1>
+                <div className="results-actions">
+                  <button type="button" className="action" onClick={() => void open()}>
+                    Try again
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          <ol className="steps" hidden={view !== null}>
             {copy[mode].steps.map((step, i) => (
               <li key={i}>
                 <h2>{step}</h2>

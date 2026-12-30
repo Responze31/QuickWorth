@@ -1,6 +1,7 @@
 import { nameFromLink, splitBudget } from "@/lib/query";
 import { withinLimit } from "@/lib/redis";
 import { search } from "@/lib/search";
+import type { SearchReply } from "@/lib/types";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
@@ -27,8 +28,9 @@ export async function POST(request: Request) {
     return fail("You've reached the search limit for this hour. Try again later.", 429);
 
   try {
-    const result = await search(typed.query.toLowerCase(), maxPrice ?? typed.budget, mode);
-    return Response.json(result);
+    const budget = maxPrice ?? typed.budget;
+    const result = await search(typed.query.toLowerCase(), budget, mode);
+    return Response.json({ ...result, query: typed.query, budget } satisfies SearchReply);
   } catch (error) {
     console.error("Search failed:", error);
     return fail("Search isn't working right now. Try again in a minute.", 502);
