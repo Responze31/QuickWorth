@@ -1,6 +1,6 @@
 import type { Product, UnitType } from "./types";
 
-export type Listing = Pick<Product, "name" | "price" | "retailer" | "url" | "image" | "rating">;
+export type Listing = Pick<Product, "name" | "price" | "retailer" | "url" | "image" | "delivery" | "rating">;
 
 const units: Record<string, [UnitType, number]> = {
   g: ["g", 1],
@@ -37,7 +37,7 @@ export function parseListings(data: unknown): Listing[] {
   const rows = (data as { shopping?: unknown } | null)?.shopping;
   if (!Array.isArray(rows)) return [];
   return rows.flatMap((row) => {
-    const { title, source, price, rating, link, imageUrl } = row ?? {};
+    const { title, source, price, rating, link, imageUrl, delivery } = row ?? {};
     if (typeof title !== "string" || typeof source !== "string") return [];
     // eBay rarely says when an item is second-hand. Bring it back with a used and refurbished option.
     if (/^ebay\b/i.test(source)) return [];
@@ -50,6 +50,9 @@ export function parseListings(data: unknown): Listing[] {
       retailer: source.slice(0, 80),
       url: safeUrl(link, title, source),
       image: /^https:\/\/encrypted-tbn\d\.gstatic\.com\//.test(imageUrl) ? imageUrl : null,
+      // The day is dropped because results are saved for a day.
+      delivery:
+        typeof delivery === "string" ? delivery.replace(/ by .*$/, "").slice(0, 40) : null,
       rating: typeof rating === "number" && rating >= 0 && rating <= 5 ? rating : null,
     };
   });
@@ -78,6 +81,24 @@ function readSize(title: string, reading?: Reading) {
 }
 
 const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Takes the best results without letting one shop fill the list. Further listings from a shop are
+ * used only when there aren't enough others.
+ */
+export function spreadShops<T extends { retailer: string }>(ranked: T[], limit: number, each: number) {
+  const counts = new Map<string, number>();
+  const extra = new Set<T>();
+  for (const product of ranked) {
+    const shop = product.retailer.split(" - ")[0];
+    counts.set(shop, (counts.get(shop) ?? 0) + 1);
+    if (counts.get(shop)! > each) extra.add(product);
+  }
+  const chosen = new Set(
+    [...ranked.filter((p) => !extra.has(p)), ...extra].slice(0, limit),
+  );
+  return ranked.filter((p) => chosen.has(p));
+}
 
 /** Keeps the cheapest listing of each title. */
 export function dropRepeats<T extends { name: string; price: number }>(products: T[]) {

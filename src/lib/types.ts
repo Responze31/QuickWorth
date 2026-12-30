@@ -8,6 +8,8 @@ export type Product = {
   retailer: string;
   url: string;
   image: string | null;
+  /** What the shop says about delivery, such as "Free delivery on £25+". */
+  delivery: string | null;
   rating: number | null;
   unit_size: number | null;
   unit_type: UnitType | null;

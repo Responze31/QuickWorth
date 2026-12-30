@@ -9,6 +9,7 @@ const product = (over: Partial<Product>): Product => ({
   retailer: "shop",
   url: "https://example.com",
   image: null,
+  delivery: null,
   rating: 4,
   unit_size: null,
   unit_type: null,

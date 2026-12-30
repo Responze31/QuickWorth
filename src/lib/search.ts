@@ -9,39 +9,33 @@ import {
   parseListings,
   sameModel,
   sameVersion,
+  spreadShops,
   toProduct,
   unitNames,
 } from "./listings";
 import { rankProducts } from "./rank";
 import { cached } from "./redis";
+import { askSerper } from "./serper";
 import type { Product, SearchMode, SearchResponse } from "./types";
 
-const shop = (query: string) => cached("shopping", query, () => fetchListings(query));
-
-async function fetchListings(query: string): Promise<Listing[]> {
-  const response = await fetch("https://google.serper.dev/shopping", {
-    method: "POST",
-    headers: {
-      "X-API-KEY": process.env.SERPER_API_KEY!,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ q: query, gl: "gb", hl: "en", location: "United Kingdom" }),
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) throw new Error(`Serper returned ${response.status}`);
-  return parseListings(await response.json());
-}
+const shop = (query: string) =>
+  cached("offers", query, async () => parseListings(await askSerper("shopping", query)));
 
 // The larger model takes over when the first one fails. Each has its own free limit.
 const models = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"];
 
 /** The only place that talks to the LLM, so changing provider means changing this. */
 const ask = <T>(system: string, input: unknown, properties: object) =>
-  cached("ask", [models, system, input, properties], () =>
-    fetchAnswer<T>(models[0], system, input, properties).catch((error) => {
-      console.error("Trying the larger model:", error);
-      return fetchAnswer<T>(models[1], system, input, properties);
-    }),
+  cached(
+    "ask",
+    [models, system, input, properties],
+    () =>
+      fetchAnswer<T>(models[0], system, input, properties).catch((error) => {
+        console.error("Trying the larger model:", error);
+        return fetchAnswer<T>(models[1], system, input, properties);
+      }),
+    // The same titles always mean the same thing, so keep answers to save the daily limit.
+    30,
   );
 
 async function fetchAnswer<T>(
@@ -142,7 +136,8 @@ async function findMatches(query: string, listings: Listing[]) {
 }
 
 function rank(products: Product[], budget: number | null, priceOnly = false) {
-  const result = rankProducts(products, budget, 5, priceOnly);
+  const { products: ranked, matched } = rankProducts(products, budget, Infinity, priceOnly);
+  const result = { products: spreadShops(ranked, 5, priceOnly ? 1 : 2), matched };
   const cheapest = [...products].sort((a, b) => a.price - b.price)[0] ?? null;
   return { ...result, closest: result.matched ? null : cheapest };
 }

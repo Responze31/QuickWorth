@@ -25,9 +25,39 @@ function Photo({ product, size }: { product: Product; size: number }) {
   );
 }
 
+/** The product's page at the shop, or its Google listing when we can't find one. */
+async function findPage({ name, retailer, url }: Product) {
+  try {
+    const response = await fetch("/api/link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, retailer }),
+      signal: AbortSignal.timeout(6_000),
+    });
+    return ((await response.json()) as { url: string | null }).url ?? url;
+  } catch {
+    return url;
+  }
+}
+
 function ShopLink({ product }: { product: Product }) {
   return (
-    <a className="action" href={product.url} target="_blank" rel="noopener noreferrer">
+    <a
+      className="action"
+      href={product.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(event) => {
+        // The tab has to open during the click, or browsers block it. It moves on once we know where.
+        const tab = window.open("", "_blank");
+        if (!tab) return;
+        event.preventDefault();
+        tab.opener = null;
+        tab.document.title = `Opening ${shopName(product)}`;
+        tab.document.body.textContent = `Opening ${shopName(product)}`;
+        void findPage(product).then((url) => tab.location.replace(url));
+      }}
+    >
       See it at {shopName(product)}
     </a>
   );
@@ -113,6 +143,7 @@ export function Results({
     chosen.unitCost !== null &&
       chosen.unit_type &&
       `${formatUnitCost(chosen.unitCost)} ${unitLabel[chosen.unit_type]}`,
+    chosen.delivery,
     ...chosen.key_specs,
   ].filter(Boolean);
 

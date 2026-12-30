@@ -13,8 +13,13 @@ async function redis(...commands: (string | number)[][]) {
   return ((await response.json()) as { result: unknown }[]).map((r) => r.result);
 }
 
-/** Returns the saved value, or runs `load` and saves it for a day. Search still works if Redis is down. */
-export async function cached<T>(name: string, input: unknown, load: () => Promise<T>): Promise<T> {
+/** Returns the saved value, or runs `load` and saves it, for a day unless told otherwise. Search still works if Redis is down. */
+export async function cached<T>(
+  name: string,
+  input: unknown,
+  load: () => Promise<T>,
+  days = 1,
+): Promise<T> {
   const hash = createHash("sha256").update(JSON.stringify(input)).digest("hex");
   const key = `${name}:${hash}`;
   const failed = (error: unknown) => console.error("Cache unavailable:", error);
@@ -22,7 +27,7 @@ export async function cached<T>(name: string, input: unknown, load: () => Promis
   const [hit] = await redis(["GET", key]).catch((error) => (failed(error), [null]));
   if (typeof hit === "string") return JSON.parse(hit);
   const value = await load();
-  await redis(["SET", key, JSON.stringify(value), "EX", DAY]).catch(failed);
+  await redis(["SET", key, JSON.stringify(value), "EX", days * DAY]).catch(failed);
   return value;
 }
 

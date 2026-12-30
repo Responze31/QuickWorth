@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { type Reading, dropRepeats, dropTooCheap, looksUsed, median, parseListings, sameModel, sameVersion, toProduct } from "./listings";
+import { type Reading, dropRepeats, dropTooCheap, looksUsed, median, parseListings, sameModel, sameVersion, spreadShops, toProduct } from "./listings";
 import { nameFromLink } from "./query";
 import { rankProducts } from "./rank";
 
@@ -79,4 +79,10 @@ test("drops invented specs and repeated listings", () => {
   expect(toProduct(listing, { ...reading, key_specs: ["6 x 500ml", "2GB RAM"] }).key_specs).toEqual(["6 x 500ml"]);
   const repeats = [{ name: "Acme 1", price: 5 }, { name: "acme-1", price: 4 }, { name: "Acme 2", price: 6 }];
   expect(dropRepeats(repeats).map((p) => p.price)).toEqual([4, 6]);
+});
+
+test("stops one shop from filling the results", () => {
+  const ranked = ["A", "A - x", "A", "B", "C"].map((retailer, id) => ({ retailer, id }));
+  expect(spreadShops(ranked, 3, 1).map((p) => p.id)).toEqual([0, 3, 4]);
+  expect(spreadShops(ranked, 4, 1).map((p) => p.id)).toEqual([0, 1, 3, 4]);
 });

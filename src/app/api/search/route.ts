@@ -2,6 +2,7 @@ import { nameFromLink, splitBudget } from "@/lib/query";
 import { withinLimit } from "@/lib/redis";
 import { search } from "@/lib/search";
 import type { SearchReply } from "@/lib/types";
+import { visitor } from "@/lib/visitor";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
@@ -22,9 +23,7 @@ export async function POST(request: Request) {
   const typed = splitBudget(name);
   if (!typed.query) return fail("Type a product name or link.", 400);
 
-  // Vercel sets this header itself, so visitors can't fake it there.
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  if (!(await withinLimit(ip)))
+  if (!(await withinLimit(visitor(request))))
     return fail("You've reached the search limit for this hour. Try again later.", 429);
 
   try {
