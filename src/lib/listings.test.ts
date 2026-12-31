@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { type Reading, dropRepeats, dropTooCheap, looksUsed, median, parseListings, sameModel, sameVersion, spreadShops, toProduct } from "./listings";
-import { nameFromLink } from "./query";
+import { type Reading, dropMissingWords, dropRepeats, dropTooCheap, looksUsed, median, parseListings, sameModel, sameVersion, spreadShops, toProduct } from "./listings";
+import { nameFromLink, searchKey } from "./query";
 import { rankProducts } from "./rank";
 
 const row = { title: "Item 6 x 500ml", source: "Shop", price: "£1,299.50", link: "https://a.co/x", rating: 4 };
@@ -14,8 +14,8 @@ test("keeps pound prices and drops everything else", () => {
   expect(parseListings(null)).toEqual([]);
 });
 
-test("leaves out eBay", () => {
-  const sources = ["eBay", "eBay - seller1", "Shop"];
+test("leaves out eBay, prize draws and shops without their own address", () => {
+  const sources = ["eBay", "eBay - seller1", "deals.myshopify.com", "Acme Competitions", "Shop"];
   const kept = parseListings({ shopping: sources.map((source) => ({ ...row, source })) });
   expect(kept.map((l) => l.retailer)).toEqual(["Shop"]);
 });
@@ -48,7 +48,7 @@ test("reads the name from a link", () => {
 
 test("finds the middle price", () => {
   expect(median([9, 1, 5])).toBe(5);
-  expect(median([4, 2])).toBe(3);
+  expect(median([1002, 105])).toBe(105);
   expect(median([])).toBeNull();
 });
 
@@ -56,7 +56,8 @@ test("spots used items and prices too low to be real", () => {
   expect(looksUsed({ name: "Kettle, refurbished" })).toBe(true);
   expect(looksUsed({ name: "Kettle", retailer: "Cash Converters" })).toBe(true);
   expect(looksUsed({ name: "Unused kettle", retailer: "Shop" })).toBe(false);
-  expect(dropTooCheap([{ price: 10 }, { price: 90 }, { price: 100 }])).toHaveLength(2);
+  expect(dropTooCheap([10, 90, 95, 100].map((price) => ({ price })))).toHaveLength(3);
+  expect(dropTooCheap([{ price: 105 }, { price: 1002 }])).toHaveLength(2);
   expect(dropTooCheap([])).toEqual([]);
 });
 
@@ -85,4 +86,23 @@ test("stops one shop from filling the results", () => {
   const ranked = ["A", "A - x", "A", "B", "C"].map((retailer, id) => ({ retailer, id }));
   expect(spreadShops(ranked, 3, 1).map((p) => p.id)).toEqual([0, 3, 4]);
   expect(spreadShops(ranked, 4, 1).map((p) => p.id)).toEqual([0, 1, 3, 4]);
+});
+
+test("works out whether delivery is free at this price", () => {
+  const delivery = (text: string, price: string) =>
+    parseListings({ shopping: [{ ...row, price, delivery: text }] })[0].delivery;
+  expect(delivery("Free delivery on £25+", "£30.00")).toBe("Free delivery");
+  expect(delivery("Free delivery on £25+", "£9.00")).toBe("Free delivery over £25");
+  expect(delivery("Free delivery by Tue", "£9.00")).toBe("Free delivery");
+});
+
+test("treats the same search typed differently as one", () => {
+  expect(searchKey("Cheap  Acme (XY-3) kettle!")).toBe("acme xy-3 kettle");
+  expect(searchKey("cheap")).toBe("cheap");
+});
+
+test("drops copies that leave out the brand", () => {
+  const named = (...names: string[]) => names.map((name) => ({ name }));
+  expect(dropMissingWords("acme 751", named("Acme 751", "ACME Set 751", "Set 751 New"))).toHaveLength(2);
+  expect(dropMissingWords("ax5", named("Acme X 5", "Acme X 5 Disc", "AX5 Console"))).toHaveLength(3);
 });

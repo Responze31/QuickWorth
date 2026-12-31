@@ -1,6 +1,7 @@
-import { nameFromLink, splitBudget } from "@/lib/query";
+import { nameFromLink, searchKey, splitBudget } from "@/lib/query";
 import { withinLimit } from "@/lib/redis";
 import { search } from "@/lib/search";
+import { BusyError } from "@/lib/serper";
 import type { SearchReply } from "@/lib/types";
 import { visitor } from "@/lib/visitor";
 
@@ -28,9 +29,11 @@ export async function POST(request: Request) {
 
   try {
     const budget = maxPrice ?? typed.budget;
-    const result = await search(typed.query.toLowerCase(), budget, mode);
+    const result = await search(searchKey(typed.query), budget, mode);
     return Response.json({ ...result, query: typed.query, budget } satisfies SearchReply);
   } catch (error) {
+    if (error instanceof BusyError)
+      return fail("QuickWorth has run out of new searches for today. Try again tomorrow.", 503);
     console.error("Search failed:", error);
     return fail("Search isn't working right now. Try again in a minute.", 502);
   }

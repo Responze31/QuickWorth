@@ -12,8 +12,12 @@ export async function POST(request: Request) {
     return Response.json({ url: null });
 
   try {
-    const url = await cached("link", [name, retailer], async () =>
-      findShopPage(name, retailer, await askSerper("search", `${name} ${retailer.split(" - ")[0]}`)),
+    const search = `${name} ${retailer.split(" - ")[0]}`;
+    const url = await cached(
+      "shop-page",
+      [name, retailer],
+      async () => findShopPage(name, retailer, await askSerper("search", search)),
+      14,
     );
     return Response.json({ url });
   } catch (error) {

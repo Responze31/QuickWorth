@@ -31,6 +31,18 @@ export async function cached<T>(
   return value;
 }
 
+/** Adds to today's total and returns it. Zero when Redis is down, so search keeps working. */
+export async function addToday(name: string, amount: number) {
+  const key = `${name}:${new Date().toISOString().slice(0, 10)}`;
+  try {
+    const [total] = await redis(["INCRBY", key, amount], ["EXPIRE", key, 2 * DAY]);
+    return Number(total);
+  } catch (error) {
+    console.error("Daily total unavailable:", error);
+    return 0;
+  }
+}
+
 /** Counts one search for this visitor. False once they pass the hourly limit. */
 export async function withinLimit(ip: string, limit = 20) {
   const key = `limit:${ip}:${Math.floor(Date.now() / 3_600_000)}`;

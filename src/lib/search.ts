@@ -1,6 +1,7 @@
 import {
   type Listing,
   type Reading,
+  dropMissingWords,
   dropRepeats,
   dropTooCheap,
   kinds,
@@ -19,7 +20,7 @@ import { askSerper } from "./serper";
 import type { Product, SearchMode, SearchResponse } from "./types";
 
 const shop = (query: string) =>
-  cached("offers", query, async () => parseListings(await askSerper("shopping", query)));
+  cached("shop-listing", query, async () => parseListings(await askSerper("shopping", query)));
 
 // The larger model takes over when the first one fails. Each has its own free limit.
 const models = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"];
@@ -64,7 +65,7 @@ async function fetchAnswer<T>(
         json_schema: { name: "answer", strict: true, schema: object(properties) },
       },
     }),
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(9_000),
   });
   if (!response.ok) {
     const code = (await response.json().catch(() => null))?.error?.code;
@@ -91,7 +92,7 @@ async function describe(query: string) {
 async function read(query: string, titles: string[]) {
   return ask<{ specific: boolean; listings: Reading[] }>(
     `A shopper searched a UK shopping site. Label every listing, in order, by comparing its title and seller with the search.
-specific: true if the search names a brand or model, false if it only names a type of product.
+specific: true if the search names a brand, product line or model, even as a short name or abbreviation. false if it only names a type of product.
 kind is one of:
 "same": the product searched for. If the search names a model, the listing must be that exact model from that brand. If the search only names a type of product, every product of that type is "same".
 "similar": a different brand or model of the same type of product, whatever its price or quality.
@@ -132,7 +133,9 @@ async function findMatches(query: string, listings: Listing[]) {
       ? toProduct(listing, reading)
       : [];
   });
-  return specific ? dropTooCheap(same.filter((p) => sameVersion(query, p.name))) : same;
+  if (!specific) return same;
+  const exact = same.filter((p) => sameVersion(query, p.name));
+  return dropTooCheap(dropMissingWords(query, exact));
 }
 
 function rank(products: Product[], budget: number | null, priceOnly = false) {
@@ -168,19 +171,28 @@ async function findAlternatives(query: string, budget: number | null): Promise<S
     return { ...rank(dropRepeats(matches), budget), usualPrice: null, checked: true };
   }
 
-  const category = budget === null ? generic_query : `${generic_query} under £${budget}`;
+  const findRivals = async (category: string) => findMatches(generic_query, await shop(category));
   const [same, rivals] = await Promise.all([
     findMatches(query, original),
-    shop(category).then((listings) => findMatches(generic_query, listings)),
+    findRivals(generic_query),
   ]);
   const usualPrice = median(same.map((p) => p.price));
   // Under a fifth of the usual price, it's no longer a fair swap.
-  const cheaper = rivals.filter(
-    (p) =>
-      !sameModel(query, p.name) &&
-      (usualPrice === null || (p.price < usualPrice && p.price >= usualPrice / 5)),
-  );
-  return { ...rank(dropRepeats(cheaper), budget), usualPrice, checked: true };
+  const keepCheaper = (products: Product[]) =>
+    dropRepeats(products).filter(
+      (p) =>
+        !sameModel(query, p.name) &&
+        (usualPrice === null || (p.price < usualPrice && p.price >= usualPrice / 5)),
+    );
+  let cheaper = keepCheaper(rivals);
+
+  // The plain category is shared by many searches, so only pay for a narrower one when it falls short.
+  const most = Math.floor(Math.min(budget ?? Infinity, usualPrice ?? Infinity));
+  if (Number.isFinite(most) && cheaper.filter((p) => p.price <= most).length < 5) {
+    const more = await findRivals(`${generic_query} under £${most}`).catch(() => []);
+    cheaper = keepCheaper([...rivals, ...more]);
+  }
+  return { ...rank(cheaper, budget), usualPrice, checked: true };
 }
 
 export const search = (query: string, budget: number | null, mode: SearchMode) =>

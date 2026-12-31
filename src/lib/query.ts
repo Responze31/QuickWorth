@@ -24,3 +24,13 @@ export function nameFromLink(text: string): string | null {
     .filter((part) => /[a-z]{2,}.* /i.test(part));
   return names.sort((a, b) => b.length - a.length)[0] ?? null;
 }
+
+/** Makes searches that mean the same thing identical, so they share one saved result. */
+export function searchKey(text: string) {
+  const key = text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}.&'"%+/-]+/gu, " ")
+    .trim()
+    .replace(/^(?:(?:buy|find|cheap|cheapest) )+/, "");
+  return key || text.toLowerCase();
+}
