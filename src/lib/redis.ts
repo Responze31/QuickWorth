@@ -20,15 +20,25 @@ export async function cached<T>(
   load: () => Promise<T>,
   days = 1,
 ): Promise<T> {
-  const hash = createHash("sha256").update(JSON.stringify(input)).digest("hex");
-  const key = `${name}:${hash}`;
-  const failed = (error: unknown) => console.error("Cache unavailable:", error);
-
-  const [hit] = await redis(["GET", key]).catch((error) => (failed(error), [null]));
-  if (typeof hit === "string") return JSON.parse(hit);
+  const hit = await recall<T>(name, input);
+  if (hit !== null) return hit;
   const value = await load();
-  await redis(["SET", key, JSON.stringify(value), "EX", days * DAY]).catch(failed);
+  await save(name, input, value, days);
   return value;
+}
+
+const keyFor = (name: string, input: unknown) =>
+  `${name}:${createHash("sha256").update(JSON.stringify(input)).digest("hex")}`;
+
+const failed = (error: unknown) => console.error("Cache unavailable:", error);
+
+export async function recall<T>(name: string, input: unknown): Promise<T | null> {
+  const [hit] = await redis(["GET", keyFor(name, input)]).catch((error) => (failed(error), [null]));
+  return typeof hit === "string" ? JSON.parse(hit) : null;
+}
+
+export async function save(name: string, input: unknown, value: unknown, days: number) {
+  await redis(["SET", keyFor(name, input), JSON.stringify(value), "EX", days * DAY]).catch(failed);
 }
 
 /** Adds to today's total and returns it. Zero when Redis is down, so search keeps working. */

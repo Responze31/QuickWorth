@@ -15,15 +15,15 @@ import {
   unitNames,
 } from "./listings";
 import { rankProducts } from "./rank";
-import { cached } from "./redis";
-import { askSerper } from "./serper";
-import type { Product, SearchMode, SearchResponse } from "./types";
+import { cached, recall, save } from "./redis";
+import { BusyError, askSerper } from "./serper";
+import type { Product, SearchMode, SearchResponse, SearchStep } from "./types";
 
 const shop = (query: string) =>
   cached("shop-listing", query, async () => parseListings(await askSerper("shopping", query)));
 
-// The larger model takes over when the first one fails. Each has its own free limit.
-const models = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"];
+// The smaller model takes over when the first one fails. Each has its own free limit.
+const models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 /** The only place that talks to the LLM, so changing provider means changing this. */
 const ask = <T>(system: string, input: unknown, properties: object) =>
@@ -32,7 +32,7 @@ const ask = <T>(system: string, input: unknown, properties: object) =>
     [models, system, input, properties],
     () =>
       fetchAnswer<T>(models[0], system, input, properties).catch((error) => {
-        console.error("Trying the larger model:", error);
+        console.error("Trying the smaller model:", error);
         return fetchAnswer<T>(models[1], system, input, properties);
       }),
     // The same titles always mean the same thing, so keep answers to save the daily limit.
@@ -89,8 +89,12 @@ async function describe(query: string) {
   );
 }
 
-async function read(query: string, titles: string[]) {
-  return ask<{ specific: boolean; listings: Reading[] }>(
+export type Answer = { specific: boolean; listings: Reading[] };
+
+/** Asks the LLM what each listing is. */
+export function read(query: string, listings: Pick<Listing, "name" | "retailer">[]) {
+  const titles = listings.map((l) => `${l.name} (sold by ${l.retailer})`);
+  return ask<Answer>(
     `A shopper searched a UK shopping site. Label every listing, in order, by comparing its title and seller with the search.
 specific: true if the search names a brand, product line or model, even as a short name or abbreviation. false if it only names a type of product.
 kind is one of:
@@ -120,12 +124,8 @@ key_specs: up to 3 short specs copied from the title, such as size, power or mat
   );
 }
 
-/** The listings that really are what was searched for. */
-async function findMatches(query: string, listings: Listing[]) {
-  const { specific, listings: readings } = await read(
-    query,
-    listings.map((l) => `${l.name} (sold by ${l.retailer})`),
-  );
+/** Applies the LLM's answer and then the rules in code. `npm run eval` scores this. */
+export function keepMatches(query: string, listings: Listing[], { specific, listings: readings }: Answer) {
   const byIndex = new Map(readings.map((r) => [r.index, r]));
   const same = listings.flatMap((listing, i) => {
     const reading = byIndex.get(i);
@@ -138,43 +138,69 @@ async function findMatches(query: string, listings: Listing[]) {
   return dropTooCheap(dropMissingWords(query, exact));
 }
 
-function rank(products: Product[], budget: number | null, priceOnly = false) {
+/** The listings that really are what was searched for. */
+const findMatches = async (query: string, listings: Listing[]) =>
+  keepMatches(query, listings, await read(query, listings));
+
+export function rank(products: Product[], budget: number | null, priceOnly = false) {
   const { products: ranked, matched } = rankProducts(products, budget, Infinity, priceOnly);
-  const result = { products: spreadShops(ranked, 5, priceOnly ? 1 : 2), matched };
   const cheapest = [...products].sort((a, b) => a.price - b.price)[0] ?? null;
-  return { ...result, closest: result.matched ? null : cheapest };
+  return {
+    products: spreadShops(ranked, 5, priceOnly ? 1 : 2),
+    matched,
+    closest: matched ? null : cheapest,
+  };
 }
 
-async function findSame(query: string, budget: number | null): Promise<SearchResponse> {
-  const listings = await shop(query);
-  try {
-    const same = await findMatches(query, listings);
-    return { ...rank(same, budget, true), usualPrice: null, checked: true };
-  } catch (error) {
-    // Without the LLM we can't tell a product from its accessories, so keep Google's order.
-    console.error("Showing unchecked listings:", error);
-    const affordable = listings.filter((l) => budget === null || l.price <= budget);
-    return {
-      products: affordable.slice(0, 5).map((l) => ({ ...toProduct(l), unitCost: null, score: 0 })),
-      matched: affordable.length,
-      closest: null,
-      usualPrice: null,
-      checked: false,
-    };
+type Found = { matches: Product[]; usualPrice: number | null };
+type Watch = (step: SearchStep) => void;
+
+/** Shows the listings straight away, because checking them takes a few seconds more. */
+const showListings = (listings: Listing[], watch: Watch) =>
+  watch({ listings: listings.map(({ name, price, image }) => ({ name, price, image })) });
+
+function showKept(listings: Listing[], matches: Product[], watch: Watch) {
+  const id = (l: Listing) => `${l.url} ${l.name} ${l.price}`;
+  const passed = new Set(matches.map(id));
+  watch({ kept: listings.flatMap((l, i) => (passed.has(id(l)) ? i : [])) });
+}
+
+/** The LLM failed, so these listings may include accessories and used items. */
+class UncheckedError extends Error {
+  constructor(
+    readonly listings: Listing[],
+    cause: unknown,
+  ) {
+    super("Listings couldn't be checked", { cause });
   }
 }
 
-async function findAlternatives(query: string, budget: number | null): Promise<SearchResponse> {
+async function findSame(query: string, watch: Watch): Promise<Found> {
+  const listings = await shop(query);
+  showListings(listings, watch);
+  const matches = await findMatches(query, listings).catch((error) => {
+    throw new UncheckedError(listings, error);
+  });
+  showKept(listings, matches, watch);
+  return { matches, usualPrice: null };
+}
+
+async function findAlternatives(query: string, budget: number | null, watch: Watch): Promise<Found> {
   const [original, { specific, generic_query }] = await Promise.all([shop(query), describe(query)]);
   if (!specific) {
-    const matches = await findMatches(query, original);
-    return { ...rank(dropRepeats(matches), budget), usualPrice: null, checked: true };
+    showListings(original, watch);
+    const matches = dropRepeats(await findMatches(query, original));
+    showKept(original, matches, watch);
+    return { matches, usualPrice: null };
   }
 
-  const findRivals = async (category: string) => findMatches(generic_query, await shop(category));
-  const [same, rivals] = await Promise.all([
+  const findRivals = async (listings: Listing[]) => findMatches(generic_query, listings);
+  const [same, [listings, rivals]] = await Promise.all([
     findMatches(query, original),
-    findRivals(generic_query),
+    shop(generic_query).then(async (listings) => {
+      showListings(listings, watch);
+      return [listings, await findRivals(listings)] as const;
+    }),
   ]);
   const usualPrice = median(same.map((p) => p.price));
   // Under a fifth of the usual price, it's no longer a fair swap.
@@ -184,16 +210,54 @@ async function findAlternatives(query: string, budget: number | null): Promise<S
         !sameModel(query, p.name) &&
         (usualPrice === null || (p.price < usualPrice && p.price >= usualPrice / 5)),
     );
-  let cheaper = keepCheaper(rivals);
+  let matches = keepCheaper(rivals);
+  showKept(listings, matches, watch);
 
   // The plain category is shared by many searches, so only pay for a narrower one when it falls short.
   const most = Math.floor(Math.min(budget ?? Infinity, usualPrice ?? Infinity));
-  if (Number.isFinite(most) && cheaper.filter((p) => p.price <= most).length < 5) {
-    const more = await findRivals(`${generic_query} under £${most}`).catch(() => []);
-    cheaper = keepCheaper([...rivals, ...more]);
+  if (Number.isFinite(most) && matches.filter((p) => p.price <= most).length < 5) {
+    const more = await shop(`${generic_query} under £${most}`).then(findRivals).catch(() => []);
+    matches = keepCheaper([...rivals, ...more]);
   }
-  return { ...rank(cheaper, budget), usualPrice, checked: true };
+  return { matches, usualPrice };
 }
 
-export const search = (query: string, budget: number | null, mode: SearchMode) =>
-  mode === "same" ? findSame(query, budget) : findAlternatives(query, budget);
+export async function search(
+  query: string,
+  budget: number | null,
+  mode: SearchMode,
+  watch: Watch,
+): Promise<SearchResponse> {
+  const reply = ({ matches, usualPrice }: Found, savedOn: string | null) => ({
+    ...rank(matches, budget, mode === "same"),
+    usualPrice,
+    checked: true,
+    savedOn,
+  });
+
+  try {
+    const found = await (mode === "same"
+      ? findSame(query, watch)
+      : findAlternatives(query, budget, watch));
+    if (found.matches.length)
+      await save("found", [query, mode], { ...found, savedOn: new Date().toISOString().slice(0, 10) }, 90);
+    return reply(found, null);
+  } catch (error) {
+    // Older checked prices beat an error, and beat listings nobody has checked.
+    const saved = await recall<Found & { savedOn: string }>("found", [query, mode]);
+    if (!(error instanceof BusyError)) console.error("Search fell back:", error);
+    if (saved) return reply(saved, saved.savedOn);
+    if (!(error instanceof UncheckedError)) throw error;
+
+    // Without the LLM we can't tell a product from its accessories, so keep Google's order.
+    const affordable = error.listings.filter((l) => budget === null || l.price <= budget);
+    return {
+      products: affordable.slice(0, 5).map((l) => ({ ...toProduct(l), unitCost: null, score: 0 })),
+      matched: affordable.length,
+      closest: null,
+      usualPrice: null,
+      checked: false,
+      savedOn: null,
+    };
+  }
+}

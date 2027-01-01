@@ -55,6 +55,7 @@ test("finds the middle price", () => {
 test("spots used items and prices too low to be real", () => {
   expect(looksUsed({ name: "Kettle, refurbished" })).toBe(true);
   expect(looksUsed({ name: "Kettle", retailer: "Cash Converters" })).toBe(true);
+  expect(looksUsed({ name: "Kettle, excellent condition" })).toBe(true);
   expect(looksUsed({ name: "Unused kettle", retailer: "Shop" })).toBe(false);
   expect(dropTooCheap([10, 90, 95, 100].map((price) => ({ price })))).toHaveLength(3);
   expect(dropTooCheap([{ price: 105 }, { price: 1002 }])).toHaveLength(2);

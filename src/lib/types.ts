@@ -38,7 +38,15 @@ export type SearchResponse = SearchResult & {
   usualPrice: number | null;
   /** False when the LLM was unavailable and the listings are in Google's order. */
   checked: boolean;
+  /** The day these were found, when live prices aren't available and older ones are shown. */
+  savedOn: string | null;
 };
 
-/** What `/api/search` sends back: the results, with the product name and budget it understood. */
+/** A listing shown while it is still being checked. */
+export type Preview = Pick<Product, "name" | "price" | "image">;
+
+/** Sent while a search runs: every listing found, then the positions of the ones that passed. */
+export type SearchStep = { listings: Preview[] } | { kept: number[] };
+
+/** The last line `/api/search` sends: the results, with the product name and budget it understood. */
 export type SearchReply = SearchResponse & { query: string; budget: number | null };

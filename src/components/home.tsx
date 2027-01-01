@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
-import type { SearchMode, SearchReply } from "@/lib/types";
+import type { Preview, SearchMode, SearchReply, SearchStep } from "@/lib/types";
+import { Checking } from "./checking";
 import { Results } from "./results";
 
 const copy = {
@@ -36,10 +37,20 @@ const scenes = ["search", "gather", "prices", "end"];
 /** What the page shows once someone searches. Null while it is the scrolling home page. */
 type View =
   | { status: "loading" }
+  | { status: "checking"; listings: Preview[]; kept: number[] | null }
   | { status: "done"; reply: SearchReply; mode: SearchMode }
   | { status: "failed"; error: string };
 
-async function fetchResults(query: string, budget: number | null, mode: SearchMode, signal: AbortSignal) {
+const broken = "Search isn't working right now. Try again in a minute.";
+
+/** Reads the reply line by line, passing each step on as it arrives. The last line is the result. */
+async function fetchResults(
+  query: string,
+  budget: number | null,
+  mode: SearchMode,
+  signal: AbortSignal,
+  onStep: (step: SearchStep) => void,
+) {
   const response = await fetch("/api/search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -49,10 +60,26 @@ async function fetchResults(query: string, budget: number | null, mode: SearchMo
     if (signal.aborted) throw error;
     throw new Error("We couldn't connect. Check your internet and try again.");
   });
-  const body = await response.json().catch(() => null);
-  if (!response.ok || !body)
-    throw new Error(body?.error ?? "Search isn't working right now. Try again in a minute.");
-  return body as SearchReply;
+  if (!response.ok || !response.body)
+    throw new Error((await response.json().catch(() => null))?.error ?? broken);
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  while (true) {
+    const { done, value } = await reader.read().catch((error) => {
+      if (signal.aborted) throw error;
+      throw new Error("The connection dropped. Check your internet and try again.");
+    });
+    if (done) throw new Error(broken);
+    const lines = (text + value).split("\n");
+    text = lines.pop()!;
+    for (const line of lines) {
+      const message = JSON.parse(line) as SearchStep | SearchReply | { error: string };
+      if ("error" in message) throw new Error(message.error);
+      if ("products" in message) return message;
+      onStep(message);
+    }
+  }
 }
 
 /**
@@ -172,7 +199,22 @@ export function Home() {
     setView({ status: "loading" });
     scrollTo(0, 0);
     try {
-      const reply = await fetchResults(query, budget, find, signal);
+      let shownAt = 0;
+      let checkedAt = 0;
+      const reply = await fetchResults(query, budget, find, signal, (step) => {
+        if (signal.aborted) return;
+        if ("listings" in step) {
+          shownAt = performance.now();
+          if (step.listings.length) setView({ status: "checking", listings: step.listings, kept: null });
+          return;
+        }
+        checkedAt = performance.now();
+        setView((now) => (now?.status === "checking" ? { ...now, kept: step.kept } : now));
+      });
+      // Long enough to see the wrong listings leave. Saved searches arrive at once, so they skip it.
+      const seen = checkedAt - shownAt > 300;
+      const wait = seen ? 900 - (performance.now() - checkedAt) : 0;
+      if (wait > 0) await new Promise((done) => setTimeout(done, wait));
       if (!signal.aborted) setView({ status: "done", reply, mode: find });
     } catch (error) {
       if (!signal.aborted) setView({ status: "failed", error: (error as Error).message });
@@ -335,9 +377,18 @@ export function Home() {
             </div>
           </form>
 
-          <p role="status" className="searching" data-show={view?.status === "loading"}>
-            {view?.status === "loading" && "Checking prices"}
+          <p
+            role="status"
+            className="searching"
+            data-show={view?.status === "loading" || view?.status === "checking"}
+          >
+            {view?.status === "loading" && "Finding prices"}
+            {view?.status === "checking" &&
+              (view.kept
+                ? `${view.kept.length} of ${view.listings.length} match`
+                : `Checking ${view.listings.length} listings`)}
           </p>
+          {view?.status === "checking" && <Checking listings={view.listings} kept={view.kept} />}
           {view?.status === "done" && (
             <Results
               reply={view.reply}

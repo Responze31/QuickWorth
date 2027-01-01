@@ -127,7 +127,7 @@ export function median(values: number[]) {
 }
 
 const USED =
-  /\b(used|refurb\w*|renewed|pre-?owned|second[- ]hand|broken|faulty|spares|for parts|tested|open(?:ed)?[- ]box|open to|fully working|subscription|rental|to rent|raylo|cash converters|cex|musicmagpie|back market)\b/i;
+  /\b(used|refurb\w*|renewed|pre-?owned|second[- ]hand|broken|faulty|spares|for parts|tested|open(?:ed)?[- ]box|open to|unboxed|battery health|(?:excellent|good|fair|pristine) condition|fully working|subscription|rental|to rent|raylo|cash converters|cash generator|cex|musicmagpie|back market)\b/i;
 
 export const looksUsed = ({ name, retailer = "" }: { name: string; retailer?: string }) =>
   USED.test(`${name} ${retailer}`);

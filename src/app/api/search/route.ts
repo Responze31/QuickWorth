@@ -2,11 +2,12 @@ import { nameFromLink, searchKey, splitBudget } from "@/lib/query";
 import { withinLimit } from "@/lib/redis";
 import { search } from "@/lib/search";
 import { BusyError } from "@/lib/serper";
-import type { SearchReply } from "@/lib/types";
+import type { SearchReply, SearchStep } from "@/lib/types";
 import { visitor } from "@/lib/visitor";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
+/** Replies with one JSON object per line: the listings, the ones that passed, then the results or an error. */
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const { query: text, budget: maxPrice = null, mode } = body ?? {};
@@ -27,14 +28,33 @@ export async function POST(request: Request) {
   if (!(await withinLimit(visitor(request))))
     return fail("You've reached the search limit for this hour. Try again later.", 429);
 
-  try {
-    const budget = maxPrice ?? typed.budget;
-    const result = await search(searchKey(typed.query), budget, mode);
-    return Response.json({ ...result, query: typed.query, budget } satisfies SearchReply);
-  } catch (error) {
-    if (error instanceof BusyError)
-      return fail("QuickWorth has run out of new searches for today. Try again tomorrow.", 503);
-    console.error("Search failed:", error);
-    return fail("Search isn't working right now. Try again in a minute.", 502);
-  }
+  const budget = maxPrice ?? typed.budget;
+  const encoder = new TextEncoder();
+  let open = true;
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (line: SearchStep | SearchReply | { error: string }) => {
+        if (open) controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`));
+      };
+      try {
+        const result = await search(searchKey(typed.query), budget, mode, send);
+        send({ ...result, query: typed.query, budget });
+      } catch (error) {
+        if (!(error instanceof BusyError)) console.error("Search failed:", error);
+        send({
+          error:
+            error instanceof BusyError
+              ? "QuickWorth has run out of new searches for today. Try again tomorrow."
+              : "Search isn't working right now. Try again in a minute.",
+        });
+      }
+      if (open) controller.close();
+    },
+    cancel() {
+      open = false;
+    },
+  });
+  return new Response(stream, {
+    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }

@@ -11,7 +11,7 @@ const shopName = (product: Product) => product.retailer.split(" - ")[0];
 /** Bars are narrow, so larger prices lose their pence there. The panel shows the exact price. */
 const barPrice = (price: number) => formatBudget(price < 100 ? price : Math.round(price));
 
-function Photo({ product, size }: { product: Product; size: number }) {
+export function Photo({ product, size }: { product: Pick<Product, "image">; size: number }) {
   if (!product.image) return <span className="photo-missing" />;
   return (
     <Image
@@ -79,7 +79,12 @@ function headline({ query, budget, usualPrice, products }: SearchReply, mode: Se
   return usualPrice === null ? `Best value for ${query}` : `Cheaper than ${query}`;
 }
 
-function summary({ usualPrice, checked, closest, products }: SearchReply) {
+const formatDay = (day: string) =>
+  new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+
+function summary({ usualPrice, checked, closest, products, savedOn }: SearchReply) {
+  if (savedOn && products.length)
+    return `We can't check live prices right now. These are from ${formatDay(savedOn)}.`;
   if (!products.length)
     return closest
       ? `The cheapest we found is ${formatPrice(closest.price)} at ${shopName(closest)}.`
