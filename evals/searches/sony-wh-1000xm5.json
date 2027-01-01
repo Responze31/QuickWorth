@@ -1,0 +1,221 @@
+{
+ "query": "sony wh-1000xm5",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+   "price": 370.56,
+   "retailer": "Decathlon UK",
+   "right": true
+  },
+  {
+   "name": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+   "price": 227.41,
+   "retailer": "Comet",
+   "right": true
+  },
+  {
+   "name": "Sony Wh-1000Xm5 Wireless Noise-Canceling Over-Ears - Silver",
+   "price": 109.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+   "price": 171.05,
+   "retailer": "Microless.com",
+   "right": true
+  },
+  {
+   "name": "Sony Wh-1000Xm5 Wireless Noise-Canceling Over-Ears - Blue",
+   "price": 160,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Sony WH1000XM5/B Wireless Industry Leading Noise Canceling Headphones Black Bundle with Premium 2 YR CPS Enhanced Protection Pack",
+   "price": 378,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Refurbished Sony WH-1000XM5 Noise Cancelling Wireless Headphones",
+   "price": 230,
+   "retailer": "OnBuy.com",
+   "right": false
+  },
+  {
+   "name": "Sony WH-1000XM5SA Wireless Noise-Cancelling Headphones",
+   "price": 336.11,
+   "retailer": "Decathlon UK",
+   "right": true
+  },
+  {
+   "name": "Sony Wh-1000 Xm5 Wireless Noise-Canceling Over-Ears Black",
+   "price": 159.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Sony WH-1000XM5",
+   "price": 52,
+   "retailer": "BS Exchange",
+   "right": false
+  },
+  {
+   "name": "Sony Wh-1000Xm5 Black",
+   "price": 159.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Sony Wh-1000Xm5 Noise Cancelling Headphones",
+   "price": 130,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Sony WH-1000XM5 The Best Wireless Noise Canceling Headphones- Beige",
+   "price": 230.39,
+   "retailer": "easyShop.com",
+   "right": true
+  },
+  {
+   "name": "Sony WH-1000XM5 The Best Wireless Noise Canceling Headphones- Beige",
+   "price": 230.39,
+   "retailer": "OnBuy.com",
+   "right": true
+  },
+  {
+   "name": "Sony Wh-1000Xm5 Brown",
+   "price": 119.99,
+   "retailer": "Cash Converters",
+   "right": false
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 2,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 4,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 6,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 8,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 9,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 10,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 11,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 12,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 13,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 14,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   }
+  ]
+ }
+}

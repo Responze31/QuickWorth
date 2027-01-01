@@ -1,0 +1,447 @@
+{
+ "query": "samsung galaxy s24",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Buy Refurbished Samsung Galaxy S24 Sapphire Blue / 128GB / Working",
+   "price": 219.99,
+   "retailer": "Phones Direct",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 Enterprise Edition 5G Black",
+   "price": 219.99,
+   "retailer": "Phones Direct",
+   "right": null
+  },
+  {
+   "name": "Samsung Galaxy S24 FE 5G",
+   "price": 440.99,
+   "retailer": "The Range",
+   "right": false
+  },
+  {
+   "name": "SAMSUNG Refurbished Galaxy S24 - 128 GB, Onyx Black (Excellent Condition)",
+   "price": 499,
+   "retailer": "Currys",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24",
+   "price": 336,
+   "retailer": "Back Market",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB Black",
+   "price": 199.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 5G S9210 DS",
+   "price": 759,
+   "retailer": "Amazon.co.uk",
+   "right": true
+  },
+  {
+   "name": "Samsung Galaxy S24 - 128GB, Unlocked.",
+   "price": 230,
+   "retailer": "Cash Generator",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB Jade Green, Unlocked B",
+   "price": 330,
+   "retailer": "CeX",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24+ 512GB",
+   "price": 545,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB Onyx Black, Unlocked",
+   "price": 279.99,
+   "retailer": "Cash Generator",
+   "right": false
+  },
+  {
+   "name": "Galaxy S24 5G 128GB",
+   "price": 70,
+   "retailer": "Gizmo2go",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24+ Plus smartphone 256GB Black Onyx Black",
+   "price": 369.99,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 5G Blue: Powerful, Best-Value Flagship",
+   "price": 449,
+   "retailer": "A&S Digital Tech",
+   "right": true
+  },
+  {
+   "name": "Samsung Galaxy S24+ 512GB",
+   "price": 500,
+   "retailer": "Back Market",
+   "right": false
+  },
+  {
+   "name": "Samsung 2024 Galaxy S24 256GB, Onyx Black (Renewed)",
+   "price": 380,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB Unlocked Violet Unboxed",
+   "price": 239.99,
+   "retailer": "Cash Generator",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB, Any Grey",
+   "price": 279.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 256GB Sandstone Orange Unlocked - Pristine",
+   "price": 399.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB Unlocked 128GB Black",
+   "price": 249.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 (128gb, unlocked)",
+   "price": 324.99,
+   "retailer": "Cash Generator",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 Ultra 5G, 512GB, Titanium Green (Renewed)",
+   "price": 568.05,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Samsung Samsung Galaxy S24 Sm-S921b/DS 128GB Red",
+   "price": 299.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Samsung Galaxy S24 - 5G smartphone",
+   "price": 249.99,
+   "retailer": "Own4Less",
+   "right": null
+  },
+  {
+   "name": "Samsung Galaxy S24 128GB",
+   "price": 299.99,
+   "retailer": "Cash Generator",
+   "right": false
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Sapphire Blue",
+     "128GB",
+     "Refurbished"
+    ]
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Enterprise Edition",
+     "5G",
+     "Black"
+    ]
+   },
+   {
+    "index": 2,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "FE",
+     "5G",
+     "The Range"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Refurbished",
+     "128GB",
+     "Onyx Black"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Black"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "5G",
+     "S9210",
+     "DS"
+    ]
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 8,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Jade Green",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 9,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "+",
+     "512GB"
+    ]
+   },
+   {
+    "index": 10,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Onyx Black",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "5G",
+     "128GB"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "+",
+     "256GB",
+     "Onyx Black"
+    ]
+   },
+   {
+    "index": 13,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "5G",
+     "Blue",
+     "Best-Value"
+    ]
+   },
+   {
+    "index": 14,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "+",
+     "512GB"
+    ]
+   },
+   {
+    "index": 15,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Renewed",
+     "256GB",
+     "Onyx Black"
+    ]
+   },
+   {
+    "index": 16,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Violet",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 17,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Grey"
+    ]
+   },
+   {
+    "index": 18,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "256GB",
+     "Sandstone Orange",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 19,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Black",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 20,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Unlocked"
+    ]
+   },
+   {
+    "index": 21,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Ultra",
+     "5G",
+     "512GB"
+    ]
+   },
+   {
+    "index": 22,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Sm-S921b/DS",
+     "128GB",
+     "Red"
+    ]
+   },
+   {
+    "index": 23,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "5G",
+     "smartphone"
+    ]
+   },
+   {
+    "index": 24,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB"
+    ]
+   }
+  ]
+ }
+}

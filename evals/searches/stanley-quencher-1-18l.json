@@ -1,0 +1,462 @@
+{
+ "query": "stanley quencher 1.18l",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Stanley H2.0 FlowState Quencher Tumbler",
+   "price": 50,
+   "retailer": "Stanley 1913 UK",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher ProTour Flip Straw Tumbler",
+   "price": 55,
+   "retailer": "eu.stanley1913.com shell",
+   "right": null
+  },
+  {
+   "name": "Stanley All Day Quencher Carry All",
+   "price": 45,
+   "retailer": "Fenwick",
+   "right": false
+  },
+  {
+   "name": "Stanley H2.0 FlowState Quencher Tumbler",
+   "price": 50,
+   "retailer": "Stanley 1913 UK",
+   "right": null
+  },
+  {
+   "name": "Stanley H2.0 FlowState Quencher Tumbler",
+   "price": 45,
+   "retailer": "Millets",
+   "right": null
+  },
+  {
+   "name": "Stanley H2.0 FlowState Quencher Tumbler",
+   "price": 45,
+   "retailer": "Freemans",
+   "right": null
+  },
+  {
+   "name": "Mugs : Stanley Quencher H2.0 1200 ml tumbler",
+   "price": 1189.73,
+   "retailer": "Redbows",
+   "right": false
+  },
+  {
+   "name": "Stanley H2.0 FlowState Quencher Tumbler",
+   "price": 50,
+   "retailer": "Selfridges",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher ProTour Flip Straw Tumbler",
+   "price": 35,
+   "retailer": "eu.stanley1913.com shell",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher H2.0 1.18L (Ocean)",
+   "price": 91,
+   "retailer": "Culture Circle",
+   "right": true
+  },
+  {
+   "name": "Stanley x LoveShackFancy Quencher 1.18L | UMFA Blue",
+   "price": 53.63,
+   "retailer": "umfalimited.co.uk",
+   "right": true
+  },
+  {
+   "name": "Stanley Quencher H2.0 1200ml",
+   "price": 44.5,
+   "retailer": "Initial Incentives",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher H2.0 1200 ml tumbler",
+   "price": 40.33,
+   "retailer": "promotional-gifts.com",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher ProTour Flip Straw Tumbler",
+   "price": 114,
+   "retailer": "StockX",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher ProTour Flip Straw Tumbler",
+   "price": 38.5,
+   "retailer": "eu.stanley1913.com shell",
+   "right": null
+  },
+  {
+   "name": "Stanley x LoveShackFancy Quencher 1.18L | UMFA Navy",
+   "price": 53.63,
+   "retailer": "umfalimited.co.uk",
+   "right": true
+  },
+  {
+   "name": "Stanley Quencher ProTour Flip Straw Tumbler",
+   "price": 55,
+   "retailer": "eu.stanley1913.com shell",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher H2.0 FlowState Tumbler",
+   "price": 100,
+   "retailer": "Ubuy",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher H2.0 Flowstate Tumbler 1.2L Cold for 11 Hours",
+   "price": 58.99,
+   "retailer": "CherishLewis",
+   "right": true
+  },
+  {
+   "name": "Stanley All Day Quencher Carry All",
+   "price": 20.5,
+   "retailer": "Brown Thomas",
+   "right": false
+  },
+  {
+   "name": "Stanley 10-12486-095 Termos, 1.18 L, Siyah",
+   "price": 106,
+   "retailer": "Ubuy",
+   "right": null
+  },
+  {
+   "name": "Stanley handle quencher tumbler (1.18l) - Grey",
+   "price": 52,
+   "retailer": "milanstyle.com",
+   "right": true
+  },
+  {
+   "name": "Stanley The IceFlow Flip Straw Jug",
+   "price": 50,
+   "retailer": "Avenue 85",
+   "right": false
+  },
+  {
+   "name": "1of1 Stanley Quencher 1.2L",
+   "price": 50,
+   "retailer": "MattB Customs",
+   "right": null
+  },
+  {
+   "name": "Printed Stanley Quencher H2.0 1200ml tumbler - Grey",
+   "price": 34.08,
+   "retailer": "Hotline.co.uk",
+   "right": null
+  },
+  {
+   "name": "Stanley Quencher H2.0 1200 ml tumbler",
+   "price": 46.82,
+   "retailer": "BusinessGiftUK.com",
+   "right": null
+  },
+  {
+   "name": "STANLEY Quencher H2.0 Flowstate Tumbler 1.2L - Cold for 11 Hours - Iced for 48 Hours - Metal Water Bottle with Straw, Handle and Lid - Dishwasher Safe",
+   "price": 49.99,
+   "retailer": "CherishLewis",
+   "right": true
+  },
+  {
+   "name": "Stanley Quencher FlowState Tumbler",
+   "price": 68.9,
+   "retailer": "Porta-Terra",
+   "right": null
+  },
+  {
+   "name": "STANLEY Quencher H2.0 Flowstate Tumbler 1.2L - Cold for 11 Hours - Iced for 48 Hours - Metal Water Bottle with Straw, Handle and Lid - Dishwasher Safe",
+   "price": 51.99,
+   "retailer": "CherishLewis",
+   "right": true
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 2,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 8,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 9,
+    "kind": "same",
+    "amount": 1180,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.18L"
+    ]
+   },
+   {
+    "index": 10,
+    "kind": "same",
+    "amount": 1180,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.18L"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 13,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 14,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 15,
+    "kind": "same",
+    "amount": 1180,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.18L"
+    ]
+   },
+   {
+    "index": 16,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 17,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 18,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml",
+     "Cold for 11 Hours"
+    ]
+   },
+   {
+    "index": 19,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 20,
+    "kind": "same",
+    "amount": 1180,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.18 L"
+    ]
+   },
+   {
+    "index": 21,
+    "kind": "same",
+    "amount": 1180,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.18l"
+    ]
+   },
+   {
+    "index": 22,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 23,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1.2L"
+    ]
+   },
+   {
+    "index": 24,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 25,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml"
+    ]
+   },
+   {
+    "index": 26,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml",
+     "Cold for 11 Hours",
+     "Iced for 48 Hours"
+    ]
+   },
+   {
+    "index": 27,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 28,
+    "kind": "same",
+    "amount": 1200,
+    "unit": "ml",
+    "pack": null,
+    "key_specs": [
+     "1200 ml",
+     "Cold for 11 Hours",
+     "Iced for 48 Hours"
+    ]
+   }
+  ]
+ }
+}

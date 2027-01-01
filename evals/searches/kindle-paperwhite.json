@@ -1,0 +1,284 @@
+{
+ "query": "kindle paperwhite",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Amazon Kindle Paperwhite Signature Edition",
+   "price": 235,
+   "retailer": "Ubuy",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Kids larger glare-free display –",
+   "price": 209.99,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Signature Edition",
+   "price": 229.99,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Kids larger glare-free display – Children read",
+   "price": 209.99,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite 5 Signature Edition Wi-Fi 32GB (2021) Denim, B",
+   "price": 110,
+   "retailer": "CeX",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Our fastest Kindle ever, with New 7inch glare-free display and weeks of battery life with Ads",
+   "price": 199.99,
+   "retailer": "Simply Be",
+   "right": true
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Signature Edition",
+   "price": 229.99,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite, 7\" display, 16GB, Graphite",
+   "price": 199.99,
+   "retailer": "Amazon.co.uk",
+   "right": true
+  },
+  {
+   "name": "Amazon Kindle Paperwhite 5 Signature Edition Wi-Fi 32GB (2021) Green, B",
+   "price": 120,
+   "retailer": "CeX",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Signature Edition",
+   "price": 262.87,
+   "retailer": "Motivs Latvia",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite 5 Signature Edition Wi-Fi 32GB (2021) Green, C",
+   "price": 100,
+   "retailer": "CeX",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite 12th Generation",
+   "price": 156.99,
+   "retailer": "Comet",
+   "right": true
+  },
+  {
+   "name": "Amazon Kindle Paperwhite 5 Signature Edition Wi-Fi 32GB (2021) Green, A",
+   "price": 145,
+   "retailer": "CeX",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Paperwhite Bundle: Includes, Kindle Paperwhite 16GB | Graphite, Knit Fabric Cover | Fig & 20W Power Adapter",
+   "price": 195,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Amazon Kids Kindle Paperwhite",
+   "price": 209.99,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Amazon Kindle Amazon Kindle Paperwhite 5 Signature Edition Wi-Fi 32GB Black",
+   "price": 89.99,
+   "retailer": "Cash Converters",
+   "right": false
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition"
+    ]
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Kids",
+     "larger glare-free display"
+    ]
+   },
+   {
+    "index": 2,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Kids",
+     "larger glare-free display"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition",
+     "32GB",
+     "Denim"
+    ]
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "fastest",
+     "7inch glare-free display"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition"
+    ]
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "7\" display",
+     "16GB",
+     "Graphite"
+    ]
+   },
+   {
+    "index": 8,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition",
+     "32GB",
+     "Green"
+    ]
+   },
+   {
+    "index": 9,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition"
+    ]
+   },
+   {
+    "index": 10,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition",
+     "32GB",
+     "Green"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "12th Generation"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition",
+     "32GB",
+     "Green"
+    ]
+   },
+   {
+    "index": 13,
+    "kind": "accessory",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Bundle",
+     "16GB",
+     "20W Power Adapter"
+    ]
+   },
+   {
+    "index": 14,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Kids"
+    ]
+   },
+   {
+    "index": 15,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Signature Edition",
+     "32GB",
+     "Black"
+    ]
+   }
+  ]
+ }
+}

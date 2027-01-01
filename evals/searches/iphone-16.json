@@ -1,0 +1,477 @@
+{
+ "query": "iphone 16",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Apple iPhone 16",
+   "price": 16.67,
+   "retailer": "Vodafone UK",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Pro",
+   "price": 649,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "APPLE Refurbished iPhone 16 - 128 GB, White (Excellent Condition)",
+   "price": 649,
+   "retailer": "Currys",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Pro Max",
+   "price": 655,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Buy Refurbished iPhone 16 - Up to 70% Cheaper than New White / 128GB / Working",
+   "price": 484.99,
+   "retailer": "Phones Direct",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Plus, 128GB, Ultramarine (Renewed)",
+   "price": 509.99,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 – NEW_XB2224HE1|YBIDISC10 – Black i16 – 128GB",
+   "price": 269.99,
+   "retailer": "RewardMobile.co.uk",
+   "right": null
+  },
+  {
+   "name": "iPhone 16 Pro Max 512GB - Natural Titanium - Unlocked",
+   "price": 760,
+   "retailer": "Back Market",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Pro Max, 256GB, Desert Titanium (Renewed)",
+   "price": 640,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Buy Refurbished iPhone 16 Pro Black Titanium / 128GB / Working",
+   "price": 639.99,
+   "retailer": "Phones Direct",
+   "right": false
+  },
+  {
+   "name": "iPhone 16 Pro 128GB Black Titanium Unlocked - Very Good",
+   "price": 609.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "iPhone 16 Advanced Bundle",
+   "price": 32,
+   "retailer": "Vodafone UK",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 128GB",
+   "price": 920.64,
+   "retailer": "Green Smartphones",
+   "right": true
+  },
+  {
+   "name": "Buy Refurbished iPhone 16 Pro Max - Save Big Natural Titanium / 256GB / Working",
+   "price": 672.99,
+   "retailer": "Phones Direct",
+   "right": false
+  },
+  {
+   "name": "iPhone 16 Pro 128GB Natural Titanium Unlocked - Good",
+   "price": 569.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 128GB Black",
+   "price": 399.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Black Friday Pre Sale Apple iPhone 16 128GB Unlocked White Excellent Condition",
+   "price": 474.99,
+   "retailer": "Smart Cellular",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Pro Smartphone 256GB - Natural Titanium",
+   "price": 932.49,
+   "retailer": "A1 Tech Deals",
+   "right": false
+  },
+  {
+   "name": "iPhone 16 Pro 128GB Desert Titanium Unlocked - Good",
+   "price": 549.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "Buy Refurbished iPhone 16 Plus Black / 256GB / Working",
+   "price": 484.99,
+   "retailer": "Phones Direct",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 256GB Blue: Best Review, Specs & Features",
+   "price": 649,
+   "retailer": "A&S Digital Tech",
+   "right": true
+  },
+  {
+   "name": "iPhone 16 Pro Max 256GB Black Titanium Unlocked - Very Good",
+   "price": 669.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "Black Friday Pre Sale Apple iPhone 16 256GB Unlocked Blue Excellent Condition",
+   "price": 559.99,
+   "retailer": "Smart Cellular",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 16 128GB",
+   "price": 499.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "iPhone 16 256GB Teal Unlocked - Pristine",
+   "price": 729.99,
+   "retailer": "musicMagpie Store",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 Pro Smartphone 1TB - Desert Titanium",
+   "price": 860.49,
+   "retailer": "A1 Tech Deals",
+   "right": false
+  },
+  {
+   "name": "Apple iPhone 16 128GB Pink Smartphone ; Unlocked ; Unboxed (93% Battery health)",
+   "price": 519.99,
+   "retailer": "Cash Generator",
+   "right": false
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Black"
+    ]
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "128GB"
+    ]
+   },
+   {
+    "index": 2,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "White"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro Max",
+     "128GB"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "White"
+    ]
+   },
+   {
+    "index": 5,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Plus",
+     "128GB",
+     "Ultramarine"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Black"
+    ]
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro Max",
+     "512GB",
+     "Natural Titanium"
+    ]
+   },
+   {
+    "index": 8,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro Max",
+     "256GB",
+     "Desert Titanium"
+    ]
+   },
+   {
+    "index": 9,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "128GB",
+     "Black Titanium"
+    ]
+   },
+   {
+    "index": 10,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "128GB",
+     "Black Titanium"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "other",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 12,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB"
+    ]
+   },
+   {
+    "index": 13,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro Max",
+     "256GB",
+     "Natural Titanium"
+    ]
+   },
+   {
+    "index": 14,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "128GB",
+     "Natural Titanium"
+    ]
+   },
+   {
+    "index": 15,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Black"
+    ]
+   },
+   {
+    "index": 16,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "White"
+    ]
+   },
+   {
+    "index": 17,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "256GB",
+     "Natural Titanium"
+    ]
+   },
+   {
+    "index": 18,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "128GB",
+     "Desert Titanium"
+    ]
+   },
+   {
+    "index": 19,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Plus",
+     "256GB",
+     "Black"
+    ]
+   },
+   {
+    "index": 20,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "256GB",
+     "Blue"
+    ]
+   },
+   {
+    "index": 21,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro Max",
+     "256GB",
+     "Black Titanium"
+    ]
+   },
+   {
+    "index": 22,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "256GB",
+     "Blue"
+    ]
+   },
+   {
+    "index": 23,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB"
+    ]
+   },
+   {
+    "index": 24,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "256GB",
+     "Teal"
+    ]
+   },
+   {
+    "index": 25,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Pro",
+     "1TB",
+     "Desert Titanium"
+    ]
+   },
+   {
+    "index": 26,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "128GB",
+     "Pink"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "query": "le creuset casserole 24cm",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Le Creuset Cast iron Wicked Elphaba Embossed Round Casserole",
+   "price": 258.3,
+   "retailer": "John Lewis",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Toughened Non Stick Deep Casserole",
+   "price": 219,
+   "retailer": "John Lewis",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Marble Signature Cast Iron Round Casserole diam. 24 cm",
+   "price": 661,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Le Creuset Toughened Non Stick Shallow Casserole",
+   "price": 134.99,
+   "retailer": "John Lewis",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Signature Cast Iron Soup Pot",
+   "price": 137.5,
+   "retailer": "eCookshop.co.uk",
+   "right": false
+  },
+  {
+   "name": "Le Creuset Toughened Non-Stick Shallow Casserole",
+   "price": 159,
+   "retailer": "Peppercorn Cookware",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Toughened Non-Stick Sauteuse",
+   "price": 116,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Le Creuset Cast Iron Signature Round Casserole",
+   "price": 261.07,
+   "retailer": "Amazon.co.uk",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Signature Stainless Steel Casserole",
+   "price": 329.99,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": null
+  },
+  {
+   "name": "Le Creuset 3-Ply Deep Stainless Steel Casserole",
+   "price": 127.72,
+   "retailer": "Amazon.co.uk",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Signature Cast Iron Round Casserole",
+   "price": 303.05,
+   "retailer": "Donaghy Bros",
+   "right": null
+  },
+  {
+   "name": "Le Creuset 3-Ply Stainless Steel 24cm Non-Stick Chef's Casserole",
+   "price": 156.75,
+   "retailer": "eCookshop.co.uk",
+   "right": true
+  },
+  {
+   "name": "Le Creuset Cast iron Wicked Glinda Embossed Round Casserole",
+   "price": 258.3,
+   "retailer": "John Lewis",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Cast Iron Signature Round Casserole",
+   "price": 268,
+   "retailer": "Jarrolds Department Store",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Toughened Non Stick Deep Casserole",
+   "price": 143.77,
+   "retailer": "MK2Shop",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Cast Iron Round Casserole",
+   "price": 344.99,
+   "retailer": "SquareMeal",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Cast Iron 24cm Risotto Pot Satin",
+   "price": 139,
+   "retailer": "eCookshop.co.uk",
+   "right": false
+  },
+  {
+   "name": "Le Creuset Signature Cast Iron Soup Pot",
+   "price": 139,
+   "retailer": "eCookshop.co.uk",
+   "right": false
+  },
+  {
+   "name": "Le Creuset Cast Iron Signature Round Casserole",
+   "price": 335,
+   "retailer": "Amazon.co.uk",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Cast Iron Pumpkin Casserole",
+   "price": 220.5,
+   "retailer": "John Lewis",
+   "right": null
+  },
+  {
+   "name": "Le Creuset Signature Stainless Steel Sauté Pan with Lid",
+   "price": 229,
+   "retailer": "John Lewis",
+   "right": false
+  },
+  {
+   "name": "Le Creuset Cast Iron Signature Round Casserole",
+   "price": 335,
+   "retailer": "Amazon.co.uk",
+   "right": null
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 1,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 2,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "24 cm"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 4,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 5,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 6,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 7,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 8,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 9,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 10,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 11,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "24 cm"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 13,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 14,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 15,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 16,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 17,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 18,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 19,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 20,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 21,
+    "kind": "similar",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   }
+  ]
+ }
+}

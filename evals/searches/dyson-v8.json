@@ -1,0 +1,511 @@
+{
+ "query": "dyson v8",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Dyson V8 Cordless stick Vacuum Cleaner",
+   "price": 159.95,
+   "retailer": "easyShop.com",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Cyclone + Car Cleaning Kit cordless Vacuum",
+   "price": 219,
+   "retailer": "Very",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Absolute Cordless Vacuum Cleaner",
+   "price": 149.94,
+   "retailer": "Comet",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Origin Stick Vacuum",
+   "price": 294.99,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Animal Cordless Vacuum Cleaner",
+   "price": 195,
+   "retailer": "The Vac Shop",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Cyclone Cordless Stick Vacuum With Furniture Cleaning Kit",
+   "price": 229.99,
+   "retailer": "Argos",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Animal Vacuum Cleaner - Iron",
+   "price": 216,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "DYSON V8 V8-2023, Stick Vacuum Cleaner, Silver",
+   "price": 139.93,
+   "retailer": "Comet",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Total Clean Blue",
+   "price": 299,
+   "retailer": "RGB Direct",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Animal Cordless Stick Vacuum Cleaner, Iron",
+   "price": 488,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Plus Cordless Vacuum",
+   "price": 299,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Total Clean Stick Vacuum Cleaner",
+   "price": 369.99,
+   "retailer": "CherishLewis",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Cordless Vacuum Cleaner",
+   "price": 235.28,
+   "retailer": "Microless.com",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Motorhead",
+   "price": 139.92,
+   "retailer": "Comet",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Motorhead Origin Codless Stick Vacuum Cleaner",
+   "price": 264,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Absolute handheld Vacuum Silver",
+   "price": 343.99,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Total Clean Red",
+   "price": 49.99,
+   "retailer": "Cash Converters",
+   "right": false
+  },
+  {
+   "name": "Dyson V8 Absolute Stick Vacuum Cleaner",
+   "price": 448.99,
+   "retailer": "CherishLewis",
+   "right": true
+  },
+  {
+   "name": "DYSON V8 V8-2023, Stick Vacuum Cleaner, Silver",
+   "price": 139.93,
+   "retailer": "OnBuy.com",
+   "right": true
+  },
+  {
+   "name": "Dyson Cordless Vacuum Cleaner V8 Absolute Extra",
+   "price": 227,
+   "retailer": "Go-Electrical",
+   "right": true
+  },
+  {
+   "name": "DYSON V8 V8-2023, Stick Vacuum Cleaner, Silver",
+   "price": 139.93,
+   "retailer": "easyShop.com",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Cordless Vacuum Cleaner",
+   "price": 211,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Stick Vacuum with Hair Screw Tool",
+   "price": 257.98,
+   "retailer": "CherishLewis",
+   "right": true
+  },
+  {
+   "name": "Dyson V8ADVANCED-24 KIT Vacuum Cleaner - Silver/Nickel",
+   "price": 329,
+   "retailer": "Pearsons TV and Appliances",
+   "right": true
+  },
+  {
+   "name": "Dyson Dyson V8 400473-01 Stick Vacuum Cleaner",
+   "price": 226,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Absolute Cordless Vacuum Cleaner",
+   "price": 482,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson Cordless Vacuum Cleaner V8 Animal Extra",
+   "price": 460,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Dyson V8 Absolute - Refurbished - 36 Month Subscription - Silver/Yellow - Raylo, Pay Monthly - Lifetime Warranty",
+   "price": 260.64,
+   "retailer": "Raylo",
+   "right": false
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Cordless",
+     "stick",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Cyclone",
+     "Car",
+     "Cleaning Kit"
+    ]
+   },
+   {
+    "index": 2,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Absolute",
+     "Cordless",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Origin",
+     "Stick",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 4,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Animal",
+     "Cordless",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Cyclone",
+     "Furniture",
+     "Cleaning Kit"
+    ]
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Animal",
+     "Vacuum",
+     "Iron"
+    ]
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "V8-2023",
+     "Stick",
+     "Silver"
+    ]
+   },
+   {
+    "index": 8,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Total",
+     "Clean",
+     "Blue"
+    ]
+   },
+   {
+    "index": 9,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Animal",
+     "Cordless",
+     "Iron"
+    ]
+   },
+   {
+    "index": 10,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Plus",
+     "Cordless",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Total",
+     "Clean",
+     "Stick"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Cordless",
+     "Vacuum",
+     "Cleaner"
+    ]
+   },
+   {
+    "index": 13,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Motorhead"
+    ]
+   },
+   {
+    "index": 14,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Motorhead",
+     "Origin",
+     "Codless"
+    ]
+   },
+   {
+    "index": 15,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Absolute",
+     "handheld",
+     "Silver"
+    ]
+   },
+   {
+    "index": 16,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Total",
+     "Clean",
+     "Red"
+    ]
+   },
+   {
+    "index": 17,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Absolute",
+     "Stick",
+     "Cleaner"
+    ]
+   },
+   {
+    "index": 18,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "V8-2023",
+     "Stick",
+     "Silver"
+    ]
+   },
+   {
+    "index": 19,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Absolute",
+     "Extra"
+    ]
+   },
+   {
+    "index": 20,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "V8-2023",
+     "Stick",
+     "Silver"
+    ]
+   },
+   {
+    "index": 21,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Cordless",
+     "Vacuum",
+     "Cleaner"
+    ]
+   },
+   {
+    "index": 22,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Stick",
+     "Hair",
+     "Screw Tool"
+    ]
+   },
+   {
+    "index": 23,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "ADVANCED-24",
+     "KIT",
+     "Silver/Nickel"
+    ]
+   },
+   {
+    "index": 24,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "400473-01",
+     "Stick",
+     "Cleaner"
+    ]
+   },
+   {
+    "index": 25,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Absolute",
+     "Cordless",
+     "Vacuum"
+    ]
+   },
+   {
+    "index": 26,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Animal",
+     "Extra"
+    ]
+   },
+   {
+    "index": 27,
+    "kind": "used",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": [
+     "Refurbished",
+     "36 Month Subscription",
+     "Silver/Yellow"
+    ]
+   }
+  ]
+ }
+}

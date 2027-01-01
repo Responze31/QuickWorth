@@ -1,0 +1,397 @@
+{
+ "query": "fairy platinum dishwasher tablets",
+ "savedOn": "2027-01-01",
+ "listings": [
+  {
+   "name": "Fairy Platinum+ Original",
+   "price": 33.49,
+   "retailer": "Amazon.co.uk - Amazon.co.uk-Seller",
+   "right": false
+  },
+  {
+   "name": "Fairy Platinum Plus Dishwasher Tablets",
+   "price": 28,
+   "retailer": "Amazon.co.uk",
+   "right": false
+  },
+  {
+   "name": "Fairy Dishwasher Tablets Platinum",
+   "price": 24,
+   "retailer": "Amazon.co.uk",
+   "right": true
+  },
+  {
+   "name": "Fairy Professional Platinum Plus Dishwasher Tablets",
+   "price": 13.99,
+   "retailer": "JJ Foodservice",
+   "right": false
+  },
+  {
+   "name": "Fairy Pro Platinum Plus Machine Dishwasher Capsules 2X102 - 2x102",
+   "price": 68.05,
+   "retailer": "Medirite",
+   "right": false
+  },
+  {
+   "name": "Fairy Professional Platinum Dishwasher",
+   "price": 14.18,
+   "retailer": "PerfumesClub.co.uk",
+   "right": true
+  },
+  {
+   "name": "Fairy Dishwasher Tablets Platinum",
+   "price": 82.04,
+   "retailer": "GoSupps.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Platinum Dishwasher Tablets Regular 75 capsules x 1",
+   "price": 57.99,
+   "retailer": "londongrocery.net",
+   "right": true
+  },
+  {
+   "name": "Fairy Dishwasher Tablets Platinum",
+   "price": 12.95,
+   "retailer": "easyShop.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Professional Dishwasher Tablets Platinum",
+   "price": 28.04,
+   "retailer": "Gompels",
+   "right": true
+  },
+  {
+   "name": "Fairy Platinum All-In-1 Lemon Dishwasher Tablets, 126 Tablets, Bulk Pack for Powerful Cleaning Action",
+   "price": 49.99,
+   "retailer": "OnBuy.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Platinum Dishwasher Tablets Bulk Lemon 65 Tablets",
+   "price": 54.69,
+   "retailer": "GoSupps.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Prof Platinum Plus Auto Dish Washing Capsules Original 1x102's",
+   "price": 17.49,
+   "retailer": "JJ Foodservice",
+   "right": false
+  },
+  {
+   "name": "Fairy Professional Platinum Dishwasher Tablets 116 Pack",
+   "price": 21.25,
+   "retailer": "Litelines Direct",
+   "right": true
+  },
+  {
+   "name": "(3 packs) Fairy Dishwasher Capsules Platinum ALL IN ONE 75",
+   "price": 114.4,
+   "retailer": "OnBuy.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Dishwasher Tablets Platinum",
+   "price": 29.69,
+   "retailer": "Amazon.co.uk",
+   "right": true
+  },
+  {
+   "name": "Fairy Platinum All-In-One Dishwasher Tablets Bulk Original 65 Tablets Fresh 65 Count (Pack of 1)",
+   "price": 66.41,
+   "retailer": "GoSupps.com",
+   "right": true
+  },
+  {
+   "name": "Fairy Professional Platinum Dishwasher",
+   "price": 13.21,
+   "retailer": "PerfumesClub.co.uk",
+   "right": true
+  },
+  {
+   "name": "Fairy Professional Platinum Bulaşık Kapsülleri",
+   "price": 36,
+   "retailer": "Ubuy",
+   "right": true
+  },
+  {
+   "name": "Fairy Platinum Dishwasher Tablets Regular 75 capsules x 2",
+   "price": 130.99,
+   "retailer": "londongrocery.net",
+   "right": true
+  },
+  {
+   "name": "Dishwash Tablets Fairy Professional Platinum (Qty 102) - Depot",
+   "price": 15.99,
+   "retailer": "depotsupplies.co.uk",
+   "right": true
+  },
+  {
+   "name": "Fairy Professional Platinum Plus Tablets – 102 Pack",
+   "price": 26.39,
+   "retailer": "Business Beverages",
+   "right": false
+  },
+  {
+   "name": "Fairy Advanced Platinum Lemon 34+11Pk",
+   "price": 6.99,
+   "retailer": "Savers",
+   "right": null
+  },
+  {
+   "name": "Fairy Platinum Plus Dishwasher Tablets",
+   "price": 11,
+   "retailer": "B&Q",
+   "right": false
+  },
+  {
+   "name": "5 X Fairy Platinium Plus Miracle Dishwash Tablet - 26 Pack",
+   "price": 45.92,
+   "retailer": "British-Grocery.com",
+   "right": false
+  },
+  {
+   "name": "Fairy Professional Platinum Dishwasher Capsules x113 Pack of 2",
+   "price": 118.72,
+   "retailer": "The Green Office",
+   "right": true
+  },
+  {
+   "name": "156x Fairy Platinum Dishwasher Tablets Bulk Pack - Lemon (3x 52 Pack)",
+   "price": 169.99,
+   "retailer": "Boutique Retailer",
+   "right": true
+  }
+ ],
+ "answer": {
+  "specific": true,
+  "listings": [
+   {
+    "index": 0,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 1,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 2,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 3,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 4,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 5,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 6,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 7,
+    "kind": "same",
+    "amount": 75,
+    "unit": "count",
+    "pack": 1,
+    "key_specs": []
+   },
+   {
+    "index": 8,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 9,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 10,
+    "kind": "same",
+    "amount": 126,
+    "unit": "count",
+    "pack": null,
+    "key_specs": [
+     "Lemon"
+    ]
+   },
+   {
+    "index": 11,
+    "kind": "same",
+    "amount": 65,
+    "unit": "count",
+    "pack": null,
+    "key_specs": [
+     "Lemon"
+    ]
+   },
+   {
+    "index": 12,
+    "kind": "same",
+    "amount": 102,
+    "unit": "count",
+    "pack": 1,
+    "key_specs": []
+   },
+   {
+    "index": 13,
+    "kind": "same",
+    "amount": 116,
+    "unit": "count",
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 14,
+    "kind": "same",
+    "amount": 75,
+    "unit": "count",
+    "pack": 3,
+    "key_specs": []
+   },
+   {
+    "index": 15,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 16,
+    "kind": "same",
+    "amount": 65,
+    "unit": "count",
+    "pack": 1,
+    "key_specs": []
+   },
+   {
+    "index": 17,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 18,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 19,
+    "kind": "same",
+    "amount": 75,
+    "unit": "count",
+    "pack": 2,
+    "key_specs": []
+   },
+   {
+    "index": 20,
+    "kind": "same",
+    "amount": 102,
+    "unit": "count",
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 21,
+    "kind": "same",
+    "amount": 102,
+    "unit": "count",
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 22,
+    "kind": "same",
+    "amount": 45,
+    "unit": "count",
+    "pack": null,
+    "key_specs": [
+     "Lemon"
+    ]
+   },
+   {
+    "index": 23,
+    "kind": "same",
+    "amount": null,
+    "unit": null,
+    "pack": null,
+    "key_specs": []
+   },
+   {
+    "index": 24,
+    "kind": "same",
+    "amount": 26,
+    "unit": "count",
+    "pack": 5,
+    "key_specs": []
+   },
+   {
+    "index": 25,
+    "kind": "same",
+    "amount": 113,
+    "unit": "count",
+    "pack": 2,
+    "key_specs": []
+   },
+   {
+    "index": 26,
+    "kind": "same",
+    "amount": 156,
+    "unit": "count",
+    "pack": null,
+    "key_specs": [
+     "Lemon"
+    ]
+   }
+  ]
+ }
+}
